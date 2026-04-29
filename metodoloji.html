@@ -30,990 +30,823 @@
       background: var(--paper);
       color: var(--ink);
       font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 17px;
+      font-size: 18px;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
+    .display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
     .label {
       font-family: var(--mono);
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
     }
 
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
     /* ── NAV ── */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       background: var(--paper);
       border-bottom: 1px solid var(--rule);
       padding: 18px 0;
     }
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
     .nav-logo {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-mid);
-      text-decoration: none;
+      font-family: var(--mono); font-size: 0.75rem;
+      letter-spacing: 0.08em; color: var(--ink-mid); text-decoration: none;
     }
     .nav-logo span { color: var(--accent); }
-    .nav-back {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      text-decoration: none;
-      transition: color 0.2s;
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-light); text-decoration: none; transition: color 0.2s;
     }
-    .nav-back:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.active { color: var(--ink); }
 
-    /* ── LAYOUT ── */
-    .page {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 72px 24px 120px;
-      gap: 80px;
-      align-items: start;
-    }
-
-    /* ── SIDEBAR ── */
-    .sidebar {
-      position: sticky;
-      top: 80px;
-    }
-    .sidebar-title {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      margin-bottom: 20px;
-    }
-    .sidebar-nav {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .sidebar-nav a {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      color: var(--ink-light);
-      text-decoration: none;
-      padding: 6px 0 6px 12px;
-      border-left: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-      line-height: 1.4;
-    }
-    .sidebar-nav a:hover,
-    .sidebar-nav a.active {
-      color: var(--ink);
-      border-left-color: var(--accent);
-    }
-    .sidebar-divider {
-      height: 1px;
-      background: var(--rule);
-      margin: 16px 0;
-    }
-    .sidebar-version {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-faint);
-      line-height: 1.6;
-    }
-
-    /* ── CONTENT ── */
-    .content {}
-
-    .content-header {
-      margin-bottom: 64px;
-      padding-bottom: 48px;
+    /* ── SAYFA BAŞLIĞI ── */
+    .page-header {
+      padding: 72px 0 56px;
       border-bottom: 1px solid var(--rule);
     }
-    .content-header .label {
-      display: block;
+    .page-header .label { display: block; margin-bottom: 20px; }
+    .page-header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--ink);
+      max-width: 640px;
       margin-bottom: 20px;
     }
-    .content-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-    }
-    .content-header .lead {
+    .page-header .lead {
       font-size: 1.05rem;
       color: var(--ink-mid);
-      max-width: 580px;
+      max-width: 600px;
       line-height: 1.75;
       font-weight: 300;
     }
 
-    /* ── SECTIONS ── */
-    .doc-section {
-      margin-bottom: 64px;
-      padding-bottom: 64px;
+    /* ── TOC ── */
+    .toc {
+      padding: 40px 0;
       border-bottom: 1px solid var(--rule);
     }
-    .doc-section:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
+    .toc-label {
+      font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 16px; display: block;
     }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .toc-list li { display: flex; align-items: baseline; gap: 12px; }
+    .toc-num {
+      font-family: var(--mono); font-size: 0.68rem;
+      color: var(--accent); min-width: 24px;
+    }
+    .toc-list a {
+      font-size: 0.95rem; color: var(--ink-mid);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .toc-list a:hover { color: var(--accent); }
 
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
+    /* ── BÖLÜMLER ── */
+    .bolum {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
     }
-    .section-label-line {
-      width: 24px;
-      height: 1px;
-      background: var(--accent);
+    .bolum-baslik {
+      display: flex; align-items: baseline; gap: 16px;
+      margin-bottom: 32px;
     }
-
-    .doc-section h2 {
+    .bolum-num {
+      font-family: var(--mono); font-size: 0.75rem;
+      letter-spacing: 0.1em; color: var(--accent);
+      flex-shrink: 0; padding-top: 4px;
+    }
+    .bolum-baslik h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 24px;
-      color: var(--ink);
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 700; color: var(--ink); line-height: 1.2;
     }
-
-    .doc-section h3 {
+    .bolum h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-top: 36px;
-      margin-bottom: 12px;
-      color: var(--ink);
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--ink); margin: 32px 0 12px;
     }
-
-    .doc-section p {
-      font-size: 0.97rem;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      margin-bottom: 16px;
+    .bolum p {
+      font-size: 0.95rem; color: var(--ink-mid);
+      line-height: 1.8; margin-bottom: 16px;
     }
-    .doc-section p:last-child { margin-bottom: 0; }
+    .bolum p:last-child { margin-bottom: 0; }
 
-    /* ── FORMULA BOX ── */
-    .formula-box {
+    /* Formül kutusu */
+    .formul {
       background: var(--ink);
-      color: var(--paper);
-      padding: 32px 36px;
-      margin: 28px 0;
+      padding: 24px 32px;
+      margin: 24px 0;
+      overflow-x: auto;
     }
-    .formula-label {
+    .formul code {
       font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: #e8e6df;
+      line-height: 1.8;
+      white-space: pre;
       display: block;
     }
-    .formula {
-      font-family: var(--mono);
-      font-size: 1rem;
-      color: var(--paper);
-      line-height: 1.6;
+    .formul .comment {
+      color: #6b6b60;
+      font-style: normal;
     }
-    .formula .var { color: #a8d8a8; }
-    .formula .op  { color: var(--accent); }
-    .formula .comment {
-      color: #6b6b65;
+
+    /* Açıklama listesi */
+    .tanim-listesi {
+      margin: 16px 0 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tanim-satir { display: flex; gap: 16px; align-items: flex-start; }
+    .tanim-sembol {
+      font-family: var(--mono); font-size: 0.8rem;
+      color: var(--accent); min-width: 80px; flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .tanim-metin { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.65; }
+
+    /* Veri tablosu */
+    .veri-tablo-wrap { overflow-x: auto; margin: 20px 0; }
+    .veri-tablo {
+      width: 100%; border-collapse: collapse;
       font-size: 0.8rem;
     }
-    .formula-note {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #2e2e2a;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: #6b6b65;
-      line-height: 1.6;
-    }
-
-    /* ── MAPPING TABLE ── */
-    .mapping-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 28px 0;
-      font-size: 0.86rem;
-    }
-    .mapping-table thead tr {
-      background: var(--paper-warm);
-      border-bottom: 2px solid var(--rule);
-    }
-    .mapping-table th {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      padding: 12px 16px;
+    .veri-tablo th {
       text-align: left;
-      font-weight: 400;
-    }
-    .mapping-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--rule);
-      color: var(--ink-mid);
-      vertical-align: top;
-      line-height: 1.5;
-    }
-    .mapping-table tr:last-child td { border-bottom: none; }
-    .mapping-table .cat-name {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .mapping-table .tuik-code {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-    }
-    .mapping-table .weight-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      background: var(--paper-warm);
-      border: 1px solid var(--rule);
-      padding: 2px 8px;
-      color: var(--ink-light);
-    }
-    .mapping-table tr:hover td { background: var(--paper-warm); }
-
-    /* ── ASSUMPTION TABLE ── */
-    .assumption-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 28px 0;
-      font-size: 0.86rem;
-    }
-    .assumption-table thead tr {
-      background: var(--paper-warm);
-      border-bottom: 2px solid var(--rule);
-    }
-    .assumption-table th {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      padding: 12px 16px;
-      text-align: left;
-      font-weight: 400;
-    }
-    .assumption-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--rule);
-      color: var(--ink-mid);
-      vertical-align: top;
-      line-height: 1.55;
-      font-size: 0.88rem;
-    }
-    .assumption-table tr:last-child td { border-bottom: none; }
-    .assumption-table .severity {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      padding: 3px 9px;
-      border: 1px solid;
+      font-family: var(--mono); font-size: 0.62rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-faint); padding: 10px 8px;
+      border-bottom: 1px solid var(--ink);
       white-space: nowrap;
     }
-    .severity-low  { color: #4a7c59; border-color: #4a7c59; background: #f0f7f2; }
-    .severity-mid  { color: #8a6a2a; border-color: #8a6a2a; background: #fdf6e9; }
-    .severity-high { color: var(--accent); border-color: var(--accent); background: #fdf0ee; }
+    .veri-tablo th:not(:first-child) { text-align: right; }
+    .veri-tablo td {
+      padding: 9px 8px; border-bottom: 1px solid var(--rule);
+      color: var(--ink-mid); vertical-align: top;
+    }
+    .veri-tablo td:not(:first-child) {
+      text-align: right; font-family: var(--mono); font-size: 0.78rem;
+    }
+    .veri-tablo tr:last-child td { border-bottom: none; }
+    .veri-tablo tr.toplam td {
+      font-weight: 500; color: var(--ink);
+      border-top: 1px solid var(--ink); border-bottom: none;
+    }
+    .tablo-not {
+      font-family: var(--mono); font-size: 0.62rem;
+      color: var(--ink-faint); margin-top: 8px; line-height: 1.65;
+    }
 
-    /* ── CALLOUT ── */
-    .callout {
-      padding: 24px 28px;
-      border-left: 3px solid var(--accent);
+    /* Uyarı kutusu */
+    .uyari {
       background: var(--paper-warm);
-      margin: 28px 0;
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px; margin: 24px 0;
     }
-    .callout p {
-      font-size: 0.9rem !important;
-      color: var(--ink-mid) !important;
-      margin-bottom: 0 !important;
-      line-height: 1.7 !important;
+    .uyari p {
+      font-size: 0.88rem; color: var(--ink-mid); line-height: 1.7;
+      margin-bottom: 0;
     }
-    .callout strong { color: var(--ink); }
+    .uyari strong { color: var(--ink); font-weight: 500; }
 
-    /* ── LIMITATION LIST ── */
-    .limitation-list {
+    /* Limit listesi */
+    .limit-liste {
       list-style: none;
+      display: flex; flex-direction: column; gap: 0;
+      border: 1px solid var(--rule);
       margin: 20px 0;
     }
-    .limitation-list li {
-      display: flex;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--rule);
-      align-items: flex-start;
-    }
-    .limitation-list li:last-child { border-bottom: none; }
-    .lim-num {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--accent);
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-    .lim-body {}
-    .lim-title {
+    .alt-baslik {
       font-family: 'Playfair Display', serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 4px;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--ink); margin: 28px 0 12px;
     }
-    .lim-desc {
-      font-size: 0.87rem;
-      color: var(--ink-light);
-      line-height: 1.65;
+    .gizlilik-liste {
+      list-style: disc; padding-left: 20px;
+      display: flex; flex-direction: column; gap: 8px;
+      margin: 12px 0 20px;
+      font-size: 0.95rem; color: var(--ink-mid);
     }
-
-    /* ── CHANGELOG ── */
-    .changelog {
-      list-style: none;
-    }
-    .changelog li {
-      display: flex;
-      gap: 20px;
-      padding: 14px 0;
+    .gizlilik-liste strong { color: var(--ink); }
+    .limit-item {
+      display: flex; gap: 0;
       border-bottom: 1px solid var(--rule);
-      align-items: baseline;
     }
-    .changelog li:last-child { border-bottom: none; }
-    .cl-date {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--ink-faint);
-      flex-shrink: 0;
-      width: 80px;
+    .limit-item:last-child { border-bottom: none; }
+    .limit-num {
+      font-family: var(--mono); font-size: 0.7rem;
+      color: var(--accent); padding: 16px 16px 16px 20px;
+      flex-shrink: 0; min-width: 48px;
+      border-right: 1px solid var(--rule);
+      display: flex; align-items: flex-start; padding-top: 18px;
     }
-    .cl-text {
-      font-size: 0.88rem;
-      color: var(--ink-mid);
-      line-height: 1.55;
+    .limit-icerik { padding: 14px 20px; }
+    .limit-baslik {
+      font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 0.04em; color: var(--ink);
+      margin-bottom: 4px; font-weight: 500;
     }
-    .cl-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border: 1px solid var(--rule);
-      color: var(--ink-faint);
-      margin-left: 8px;
-      vertical-align: middle;
+    .limit-acik {
+      font-size: 0.86rem; color: var(--ink-mid); line-height: 1.65;
     }
 
-    /* ── REVEAL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+    /* Çıktı tablosu */
+    .cikti-tablo {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.85rem; margin: 20px 0;
     }
-    .reveal.visible { opacity: 1; transform: none; }
+    .cikti-tablo th {
+      text-align: left; font-family: var(--mono);
+      font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-faint); padding: 8px 12px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .cikti-tablo td {
+      padding: 10px 12px; border-bottom: 1px solid var(--rule);
+      color: var(--ink-mid); font-size: 0.85rem; line-height: 1.55;
+    }
+    .cikti-tablo td:first-child { color: var(--ink); font-weight: 500; }
+    .cikti-tablo td code {
+      font-family: var(--mono); font-size: 0.78rem;
+      background: var(--paper-warm); padding: 1px 5px;
+      color: var(--accent);
+    }
+    .cikti-tablo tr:last-child td { border-bottom: none; }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 720px) {
-      .page {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 40px 20px 80px;
-      }
-      .sidebar {
-        position: static;
-        display: none;
-      }
+    /* Kaynakça */
+    .ref-liste {
+      list-style: none; display: flex; flex-direction: column; gap: 14px;
+      margin-top: 16px;
+    }
+    .ref-liste li {
+      font-family: var(--mono); font-size: 0.7rem;
+      letter-spacing: 0.02em; color: var(--ink-light);
+      line-height: 1.7; padding-left: 28px; position: relative;
+    }
+    .ref-liste li::before {
+      content: attr(data-num);
+      position: absolute; left: 0;
+      color: var(--accent); font-weight: 500;
+    }
+    .ref-liste a { color: var(--ink-faint); text-decoration: none; }
+    .ref-liste a:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--rule); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; }
+    .footer-note {
+      font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.08em; color: var(--ink-faint);
+    }
+    .footer-note a { color: var(--ink-faint); text-decoration: none; }
+    .footer-note a:hover { color: var(--accent); }
+
+    /* ── Hamburger ── */
+    .nav-burger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px; margin-left: 16px;
+    }
+    .nav-burger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--ink-mid); transition: transform 0.25s, opacity 0.25s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile {
+      display: none; background: var(--paper); border-bottom: 1px solid var(--rule);
+    }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { list-style: none; padding: 8px 24px 16px; }
+    .nav-mobile ul li { border-bottom: 1px solid var(--rule); }
+    .nav-mobile ul li:last-child { border-bottom: none; }
+    .nav-mobile ul li a {
+      display: block; padding: 13px 0;
+      font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-light); text-decoration: none;
+    }
+    .nav-mobile ul li a:hover,
+    .nav-mobile ul li a.active { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
+      .formul { padding: 16px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- ── NAV ── -->
   <nav>
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
-      <a href="index.html" class="nav-back">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-          <path d="M8 2L4 6l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Ana sayfaya dön
-      </a>
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
+        <ul class="nav-links">
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="sonuc.html">Sonuçlarım</a></li>
+          <li><a href="metodoloji.html" class="active">Metodoloji</a></li>
+        </ul>
+        <button class="nav-burger" id="nav-burger" aria-label="Menüyü aç">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav-mobile" id="nav-mobile">
+        <ul>
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="sonuc.html">Sonuçlarım</a></li>
+          <li><a href="metodoloji.html" class="active">Metodoloji</a></li>
+        </ul>
+      </div>
     </div>
   </nav>
 
-  <div class="page">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div class="sidebar-title">İçindekiler</div>
-      <ul class="sidebar-nav">
-        <li><a href="#giris">Giriş</a></li>
-        <li><a href="#veri-kaynagi">Veri Kaynağı</a></li>
-        <li><a href="#hesaplama">Hesaplama Yöntemi</a></li>
-        <li><a href="#mapping">Kategori Eşlemesi</a></li>
-        <li><a href="#varsayimlar">Varsayımlar</a></li>
-        <li><a href="#sinirlamalar">Sınırlamalar</a></li>
-        <li><a href="#yorumlama">Sonuçları Yorumlama</a></li>
-        <li><a href="#degisiklikler">Sürüm Notları</a></li>
-      </ul>
-      <div class="sidebar-divider"></div>
-      <div class="sidebar-version">
-        Metodoloji v0.1<br>
-        Mart 2025<br>
-        Geliştirme aşamasında
-      </div>
-    </aside>
-
-    <!-- CONTENT -->
-    <main class="content">
-
-      <!-- HEADER -->
-      <div class="content-header reveal">
-        <span class="label">Metodoloji Notu</span>
-        <h1>Kişisel Enflasyon Hesaplayıcı:<br>Yöntem ve Varsayımlar</h1>
-        <p class="lead">
-          Bu belge, aracın nasıl çalıştığını, hangi verileri kullandığını,
-          hangi varsayımlara dayandığını ve sonuçların nasıl yorumlanması
-          gerektiğini açıklamaktadır.
-        </p>
-      </div>
-
-      <!-- 1. GİRİŞ -->
-      <div class="doc-section reveal" id="giris">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">01</span>
-        </div>
-        <h2>Giriş ve Kapsam</h2>
-
-        <p>
-          Türkiye İstatistik Kurumu (TÜİK), her ay Tüketici Fiyat Endeksi'ni (TÜFE)
-          yayımlar. Bu endeks, temsili bir tüketim sepetinin maliyetindeki değişimi
-          ölçer. Sepetin bileşimi ve ağırlıkları, hanehalkı bütçe anketleri
-          aracılığıyla belirlenir ve ortalama tüketici davranışını yansıtır.
-        </p>
-        <p>
-          Ancak bireysel hanelerin harcama yapısı bu ortalamadan sistematik biçimde
-          sapabilir. Kirasını ödeyerek yaşayan bir genç yetişkin ile konutunu satın
-          almış emekli bir hanehalkı, aynı ay içinde yapısal olarak farklı fiyat
-          baskılarıyla karşılaşır. Bu farklılık, TÜİK metodolojisindeki bir hata
-          değil; toplamı ölçen bir endeksin bireysel deneyimi temsil etmesinin
-          doğal sınırıdır.
-        </p>
-        <p>
-          Bu araç, söz konusu sınırı görünür kılmayı amaçlamaktadır. Kullanıcının
-          kendi harcama dağılımını girmesine ve bu dağılım üzerinden kişiselleştirilmiş
-          bir enflasyon göstergesi hesaplamasına olanak tanır. Sonuçlar gösterge
-          niteliğindedir; resmi ya da sertifikalı bir kişisel fiyat endeksi değildir.
-        </p>
-
-        <div class="callout">
-          <p>
-            <strong>Kapsam dışı:</strong> Bu araç, resmi istatistik üretmez.
-            Akademik bir endeks iddiası taşımaz. Sonuçlar finansal, hukuki
-            veya sözleşmesel amaçlarla kullanılamaz. Temel amaç iktisadi
-            okuryazarlığı desteklemektir.
-          </p>
-        </div>
-      </div>
-
-      <!-- 2. VERİ KAYNAĞI -->
-      <div class="doc-section reveal" id="veri-kaynagi">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">02</span>
-        </div>
-        <h2>Veri Kaynağı</h2>
-
-        <p>
-          Hesaplamalarda kullanılan fiyat değişim verileri TÜİK'in aylık TÜFE
-          bültenlerinden alınmaktadır. TÜİK, TÜFE'yi COICOP (Classification of
-          Individual Consumption According to Purpose) sınıflandırma standardına
-          uygun olarak 12 ana grup ve bu gruplara bağlı alt gruplar bazında
-          yayımlamaktadır.
-        </p>
-
-        <h3>Kullanılan veri serileri</h3>
-        <p>
-          Ana grup düzeyinde aylık ve yıllık değişim oranları ile seçili
-          alt gruplara ait değişim verileri kullanılmaktadır. Veri girişi
-          ilk aşamada manuel olarak gerçekleştirilmektedir; otomatik veri
-          çekme altyapısı geliştirme kapsamındadır.
-        </p>
-
-        <div class="callout">
-          <p>
-            <strong>Veri güncelliği:</strong> Hesaplamalarda kullanılan
-            TÜİK verisi, sayfada belirtilen yayın tarihine aittir.
-            Araç otomatik olarak güncellenmez. En güncel TÜİK verisi için
-            <strong>tuik.gov.tr</strong> adresini ziyaret ediniz.
-          </p>
-        </div>
-      </div>
-
-      <!-- 3. HESAPLAMA YÖNTEMİ -->
-      <div class="doc-section reveal" id="hesaplama">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">03</span>
-        </div>
-        <h2>Hesaplama Yöntemi</h2>
-
-        <p>
-          Kişisel enflasyon göstergesi, kullanıcının beyan ettiği harcama
-          ağırlıkları ile TÜİK'in yayımladığı kategori düzeyindeki fiyat
-          değişimlerinin ağırlıklı ortalaması alınarak hesaplanır.
-        </p>
-
-        <div class="formula-box">
-          <span class="formula-label">Temel formül</span>
-          <div class="formula">
-            <span class="var">π<sub>kişisel</sub></span>
-            <span class="op"> = </span>
-            <span class="op">Σ</span>
-            <span> (</span>
-            <span class="var">w<sub>i</sub></span>
-            <span class="op"> × </span>
-            <span class="var">π<sub>i</sub></span>
-            <span>)</span>
-            <br><br>
-            <span class="comment">// w<sub>i</sub> : kullanıcının i. kategoriye atadığı harcama payı</span>
-            <br>
-            <span class="comment">// π<sub>i</sub> : TÜİK'in i. kategori için yayımladığı yıllık değişim oranı</span>
-            <br>
-            <span class="comment">// i   : kullanıcı kategorisi (6 adet)</span>
-          </div>
-          <div class="formula-note">
-            Kullanıcı girdileri hesaplama öncesinde normalize edilir;
-            toplam ağırlık her durumda 1'e (∑w = 1) eşitlenir.
-          </div>
-        </div>
-
-        <h3>Hesaplama adımları</h3>
-        <p>
-          <strong>1. Normalizasyon:</strong> Kullanıcının girdiği yüzdeler
-          toplamları 100'e eşit olmasa bile normalize edilerek kullanılır.
-          Örneğin 90 toplam girişi varsa her kategori orantılı biçimde
-          ölçeklenir.
-        </p>
-        <p>
-          <strong>2. Kategori eşlemesi:</strong> 6 kullanıcı kategorisi,
-          sabit ağırlık varsayımlarıyla TÜİK'in 12 ana grubuna ve seçili
-          alt gruplarına dağıtılır. Eşleme tablosu aşağıda yer almaktadır.
-        </p>
-        <p>
-          <strong>3. Ağırlıklı ortalama:</strong> Her TÜİK kategorisinin
-          fiyat değişimi, karşılık gelen kullanıcı ağırlığıyla çarpılır
-          ve toplamı alınır.
-        </p>
-        <p>
-          <strong>4. Artık dağıtım:</strong> Kullanıcı kategorilerinin
-          kapsamadığı TÜİK grupları (giyim, mobilya, eğlence, eğitim,
-          alkol ve tütün), TÜİK'in yayımladığı sepet ağırlıklarına
-          göre orantılı biçimde dağıtılır.
-        </p>
-      </div>
-
-      <!-- 4. KATEGORİ EŞLEMESİ -->
-      <div class="doc-section reveal" id="mapping">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">04</span>
-        </div>
-        <h2>Kategori Eşlemesi</h2>
-
-        <p>
-          Kullanıcıya sunulan 6 kategori, anlaşılabilirlik için tasarlanmıştır.
-          Hesaplama aşamasında bu kategoriler TÜİK'in COICOP uyumlu 12 ana
-          grubuna dönüştürülür. Dönüşüm sabit ağırlık varsayımlarına dayanmaktadır.
-        </p>
-
-        <table class="mapping-table">
-          <thead>
-            <tr>
-              <th>Kullanıcı Kategorisi</th>
-              <th>TÜİK Ana Grubu</th>
-              <th>Kod</th>
-              <th>Dağıtım</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="cat-name">Gıda</td>
-              <td>Gıda ve Alkolsüz İçecekler</td>
-              <td class="tuik-code">01</td>
-              <td><span class="weight-tag">%100</span></td>
-            </tr>
-            <tr>
-              <td class="cat-name" rowspan="2">Kira &amp; Faturalar</td>
-              <td>Konut, Su, Elektrik, Gaz</td>
-              <td class="tuik-code">04</td>
-              <td><span class="weight-tag">%85</span></td>
-            </tr>
-            <tr>
-              <td>Haberleşme</td>
-              <td class="tuik-code">08</td>
-              <td><span class="weight-tag">%15</span></td>
-            </tr>
-            <tr>
-              <td class="cat-name">Ulaşım</td>
-              <td>Ulaştırma</td>
-              <td class="tuik-code">07</td>
-              <td><span class="weight-tag">%100</span></td>
-            </tr>
-            <tr>
-              <td class="cat-name">Dışarıda Yeme-İçme</td>
-              <td>Lokanta ve Oteller</td>
-              <td class="tuik-code">11</td>
-              <td><span class="weight-tag">%100</span></td>
-            </tr>
-            <tr>
-              <td class="cat-name" rowspan="2">Sağlık &amp; Kişisel Bakım</td>
-              <td>Sağlık</td>
-              <td class="tuik-code">06</td>
-              <td><span class="weight-tag">%45</span></td>
-            </tr>
-            <tr>
-              <td>Çeşitli Mal ve Hizmetler</td>
-              <td class="tuik-code">12</td>
-              <td><span class="weight-tag">%55</span></td>
-            </tr>
-            <tr>
-              <td class="cat-name" rowspan="2">Giyim &amp; Kişisel</td>
-              <td>Giyim ve Ayakkabı</td>
-              <td class="tuik-code">03</td>
-              <td><span class="weight-tag">%60</span></td>
-            </tr>
-            <tr>
-              <td>Çeşitli Mal ve Hizmetler</td>
-              <td class="tuik-code">12</td>
-              <td><span class="weight-tag">%40</span></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h3>Artık gruplar — arka planda dağıtılan</h3>
-        <p>
-          Aşağıdaki TÜİK ana grupları kullanıcı kategorilerinin doğrudan kapsamı
-          dışındadır. Bu gruplar, kullanıcının girdiği toplam harcamanın kalanına
-          TÜİK sepet ağırlıklarıyla orantılı biçimde dağıtılır.
-        </p>
-
-        <table class="mapping-table">
-          <thead>
-            <tr>
-              <th>TÜİK Ana Grubu</th>
-              <th>Kod</th>
-              <th>Yaklaşık Sepet Ağırlığı</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Alkollü İçecekler ve Tütün</td>
-              <td class="tuik-code">02</td>
-              <td><span class="weight-tag">~%5.2</span></td>
-            </tr>
-            <tr>
-              <td>Mobilya, Ev Aletleri ve Bakım</td>
-              <td class="tuik-code">05</td>
-              <td><span class="weight-tag">~%7.8</span></td>
-            </tr>
-            <tr>
-              <td>Eğlence ve Kültür</td>
-              <td class="tuik-code">09</td>
-              <td><span class="weight-tag">~%3.1</span></td>
-            </tr>
-            <tr>
-              <td>Eğitim</td>
-              <td class="tuik-code">10</td>
-              <td><span class="weight-tag">~%2.9</span></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout">
-          <p>
-            <strong>Not:</strong> Sepet ağırlıkları TÜİK'in 2024 yılı
-            TÜFE metodoloji raporundan alınan yaklaşık değerlerdir.
-            Resmi ve güncel ağırlıklar için
-            <strong>tuik.gov.tr/tufe-metodoloji</strong> adresine başvurunuz.
-          </p>
-        </div>
-      </div>
-
-      <!-- 5. VARSAYIMLAR -->
-      <div class="doc-section reveal" id="varsayimlar">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">05</span>
-        </div>
-        <h2>Temel Varsayımlar</h2>
-
-        <p>
-          Her hesaplama modeli gibi bu araç da bir dizi sadeleştirici varsayıma
-          dayanmaktadır. Aşağıdaki tablo bu varsayımları, gerekçelerini ve
-          potansiyel etkilerini özetlemektedir.
-        </p>
-
-        <table class="assumption-table">
-          <thead>
-            <tr>
-              <th>Varsayım</th>
-              <th>Gerekçe</th>
-              <th>Etki</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Kullanıcı beyanları güvenilirdir</strong><br>
-              <span style="font-size:0.82rem; color: var(--ink-faint);">Kullanıcının girdiği harcama dağılımı gerçek harcamasını yansıtır.</span></td>
-              <td style="font-size:0.85rem; color:var(--ink-light);">Veri girişi harici kaynakla doğrulanamaz.</td>
-              <td><span class="severity severity-high">Yüksek</span></td>
-            </tr>
-            <tr>
-              <td><strong>Sabit mapping ağırlıkları</strong><br>
-              <span style="font-size:0.82rem; color: var(--ink-faint);">Kira &amp; Faturalar → %85 konut, %15 haberleşme gibi split oranları sabittir.</span></td>
-              <td style="font-size:0.85rem; color:var(--ink-light);">TÜİK alt grup ağırlıklarından türetilmiştir; bireysel sapma gösterebilir.</td>
-              <td><span class="severity severity-mid">Orta</span></td>
-            </tr>
-            <tr>
-              <td><strong>Yıllık değişim oranı kullanılır</strong><br>
-              <span style="font-size:0.82rem; color: var(--ink-faint);">Aylık değil, 12 aylık kümülatif değişim esas alınır.</span></td>
-              <td style="font-size:0.85rem; color:var(--ink-light);">Günlük fiyat dalgalanmalarından soyutlanmak için.</td>
-              <td><span class="severity severity-low">Düşük</span></td>
-            </tr>
-            <tr>
-              <td><strong>Artık gruplar TÜİK ortalamasına göre dağıtılır</strong><br>
-              <span style="font-size:0.82rem; color: var(--ink-faint);">Kullanıcının giymediği / eğlenmediği varsayılmaz; kalan pay dağıtılır.</span></td>
-              <td style="font-size:0.85rem; color:var(--ink-light);">Tutarsız bir sıfır varsayımından kaçınmak için.</td>
-              <td><span class="severity severity-mid">Orta</span></td>
-            </tr>
-            <tr>
-              <td><strong>Kalite değişimi dikkate alınmaz</strong><br>
-              <span style="font-size:0.82rem; color: var(--ink-faint);">Fiyat artışının ne kadarının kalite iyileşmesinden kaynaklandığı ayrıştırılmaz.</span></td>
-              <td style="font-size:0.85rem; color:var(--ink-light);">Hedonik düzeltme bu aracın kapsamı dışındadır.</td>
-              <td><span class="severity severity-low">Düşük</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- 6. SINIRLAMALAR -->
-      <div class="doc-section reveal" id="sinirlamalar">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">06</span>
-        </div>
-        <h2>Sınırlamalar</h2>
-
-        <p>
-          Bu araç, TÜİK'in TÜFE metodolojisini eleştirmez ya da
-          alternatif bir endeks üretme iddiasında bulunmaz. Aşağıdaki
-          sınırlamalar bilinçli tasarım kararlarının sonucudur.
-        </p>
-
-        <ul class="limitation-list">
-          <li>
-            <span class="lim-num">L1</span>
-            <div class="lim-body">
-              <div class="lim-title">Beyana dayalı veri</div>
-              <div class="lim-desc">Harcama dağılımı kullanıcının kendi beyanına dayanır.
-              Gerçek harcamadan sapma, sonucu doğrudan etkiler. Araç bu
-              sapmayı tespit edemez.</div>
-            </div>
-          </li>
-          <li>
-            <span class="lim-num">L2</span>
-            <div class="lim-body">
-              <div class="lim-title">Kategori granülaritesi</div>
-              <div class="lim-desc">6 kullanıcı kategorisi, TÜİK'in 12 ana grubu ve
-              yüzlerce alt kalemi kapsayan yapıyı büyük ölçüde sadeleştirir.
-              Bu sadeleştirme, bazı fiyat hareketlerinin etkisini maskeleyebilir.</div>
-            </div>
-          </li>
-          <li>
-            <span class="lim-num">L3</span>
-            <div class="lim-body">
-              <div class="lim-title">Coğrafi farklılık</div>
-              <div class="lim-desc">TÜİK ulusal düzeyde ölçer. İstanbul ile Erzurum
-              arasındaki fiyat düzeyi farkları bu hesaplamaya yansımaz.</div>
-            </div>
-          </li>
-          <li>
-            <span class="lim-num">L4</span>
-            <div class="lim-body">
-              <div class="lim-title">İkame etkisi</div>
-              <div class="lim-desc">Fiyat artan malların yerine daha ucuz alternatiflere
-              geçiş (ikame) davranışı modelde yer almaz. Bu, sonucun gerçek
-              yaşam maliyeti değişimini hafif abartmasına yol açabilir.</div>
-            </div>
-          </li>
-          <li>
-            <span class="lim-num">L5</span>
-            <div class="lim-body">
-              <div class="lim-title">Veri güncelleme gecikmesi</div>
-              <div class="lim-desc">TÜİK her ay veri yayımlar. Bu araçtaki verinin
-              son yayın tarihini yansıtıp yansıtmadığı sayfada belirtilir;
-              kullanıcı bu tarihi kontrol etmelidir.</div>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <!-- 7. YORUMLAMA -->
-      <div class="doc-section reveal" id="yorumlama">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">07</span>
-        </div>
-        <h2>Sonuçları Yorumlama</h2>
-
-        <p>
-          Araç iki temel çıktı üretir: kişisel enflasyon göstergesi ve
-          TÜİK TÜFE karşılaştırması. Bu çıktıların yorumlanmasında
-          dikkat edilmesi gereken noktalar aşağıda sıralanmıştır.
-        </p>
-
-        <h3>Kişisel gösterge TÜİK'ten yüksekse</h3>
-        <p>
-          Bu, kullanıcının harcama ağılığının fiyatı ortalamanın üzerinde
-          artan kalemlere yoğunlaştığını gösterir. Örneğin gıda ve kira
-          payı yüksek, ulaşım payı düşük bir hane, gıda ve kira
-          enflasyonunun yüksek seyrettiği dönemlerde bu sonucu alır.
-          Sonuç TÜİK'in "yanlış" olduğuna değil, farklı soruları
-          cevapladığına işaret eder.
-        </p>
-
-        <h3>Kişisel gösterge TÜİK'ten düşükse</h3>
-        <p>
-          Tersi durum da geçerlidir. Fiyatı düşen veya düşük artış
-          gösteren kalemlere yoğunlaşan bir harcama yapısı, resmi
-          oranın altında bir kişisel gösterge üretebilir.
-        </p>
-
-        <div class="callout">
-          <p>
-            <strong>Temel ilke:</strong> TÜİK TÜFE tüm ekonomi için
-            doğru soruyu sorar — "ortalama tüketici sepetinin maliyeti
-            ne kadar değişti?" Bu araç farklı bir soruyu sorar —
-            "benim harcama yapımda fiyatlar ne kadar değişti?"
-            Her iki soru da meşrudur; birbirinin alternatifi değil,
-            tamamlayıcısıdır.
-          </p>
-        </div>
-      </div>
-
-      <!-- 8. SÜRÜM NOTLARI -->
-      <div class="doc-section reveal" id="degisiklikler">
-        <div class="section-label">
-          <div class="section-label-line"></div>
-          <span class="label">08</span>
-        </div>
-        <h2>Sürüm Notları</h2>
-
-        <ul class="changelog">
-          <li>
-            <span class="cl-date">Mar 2025</span>
-            <span class="cl-text">
-              Metodoloji dokümantasyonu yayımlandı. Kategori eşleme
-              tablosu ve temel varsayımlar belirlendi.
-              <span class="cl-tag">v0.1</span>
-            </span>
-          </li>
-          <li>
-            <span class="cl-date">Yakında</span>
-            <span class="cl-text">
-              Alt grup düzeyinde mapping genişletilecek. Sabit ağırlık
-              varsayımları TÜİK mikro verisiyle doğrulanacak.
-              <span class="cl-tag">v0.2</span>
-            </span>
-          </li>
-          <li>
-            <span class="cl-date">Yakında</span>
-            <span class="cl-text">
-              Otomatik TÜİK veri çekme altyapısı eklenecek.
-              <span class="cl-tag">v0.3</span>
-            </span>
-          </li>
-        </ul>
-      </div>
-
-    </main>
+  <!-- ── SAYFA BAŞLIĞI ── -->
+  <div class="page-header">
+    <div class="container">
+      <span class="label">Metodoloji</span>
+      <h1 class="display">Hesaplama nasıl yapılıyor?</h1>
+      <p class="lead">Bu sayfa kişisel enflasyon hesaplayıcısının veri kaynağını, matematiksel çerçevesini, kategori yapısını ve metodolojik sınırlılıklarını açıklamaktadır. Son güncelleme: 22 Nisan 2026.</p>
+    </div>
   </div>
 
-  <footer style="border-top: 1px solid var(--rule); padding: 28px 0; margin-top: 0;">
-    <div style="max-width:1060px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <span style="font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; color:var(--ink-faint);">
-        Kişisel Enflasyon Hesaplayıcı · Metodoloji v0.1 · Mart 2025
-      </span>
-      <span style="font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; color:var(--ink-faint);">
-        Herhangi bir istatistik kurumuyla bağlantısı yoktur ·
-        <a href="https://www.linkedin.com/in/placeholder" target="_blank" rel="noopener"
-           style="color:var(--ink-faint); text-decoration:none;">LinkedIn</a>
-      </span>
+  <!-- ── İÇİNDEKİLER ── -->
+  <div class="toc">
+    <div class="container">
+      <span class="toc-label">İçindekiler</span>
+      <ol class="toc-list">
+        <li><span class="toc-num">01</span><a href="#veri">Veri Kaynağı: WebTÜFE</a></li>
+        <li><span class="toc-num">02</span><a href="#hesap">Hesaplama Çerçevesi</a></li>
+        <li><span class="toc-num">03</span><a href="#kalemler">Kalem Yapısı ve Eşleştirme</a></li>
+        <li><span class="toc-num">04</span><a href="#ciktilar">Çıktılar ve Yorumlama</a></li>
+        <li><span class="toc-num">05</span><a href="#hba">HBA Referans Verileri</a></li>
+        <li><span class="toc-num">06</span><a href="#limitler">Metodolojik Sınırlılıklar</a></li>
+        <li><span class="toc-num">07</span><a href="#kaynakca">Kaynakça</a></li>
+        <li><span class="toc-num">08</span><a href="#gizlilik">Veri Gizliliği</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── 01. VERİ KAYNAĞI ── -->
+  <div class="bolum" id="veri">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">01</span>
+        <h2>Veri Kaynağı: WebTÜFE</h2>
+      </div>
+
+      <h3>Neden WebTÜFE?</h3>
+      <p>TÜİK'in resmi TÜFE endeksi 12 ana grup bazında yayımlanmaktadır. Ancak bu grupların yıllık artış oranları kamuoyuyla paylaşılmamaktadır; yalnızca genel endeks açıklanmaktadır. Kişiselleştirilmiş bir enflasyon hesabı yapabilmek için her harcama kalemine karşılık gelen bir fiyat değişim oranı zorunludur.</p>
+      <p>WebTÜFE, TÜİK metodolojisiyle uyumlu ancak alt kalem düzeyinde yıllık artış oranı yayımlayan bağımsız bir endekstir. Bu araç WebTÜFE'nin Mart 2026 verilerini kullanmaktadır.</p>
+      <p>TÜİK ana endeksi (%30,87, Mart 2026) karşılaştırma amacıyla sonuç ekranında gösterilir; kişisel enflasyon hesabında kullanılmaz.</p>
+
+      <div class="uyari">
+        <p><strong>Bağımsızlık notu:</strong> Bu araç herhangi bir tüzel kişi tarafından üretilmemiştir ve herhangi bir resmi istatistik kurumuyla bağlantısı yoktur. TÜİK, Türkiye genelinde hanehalkı tüketim verisi için; WebTÜFE, madde fiyatlarının artış verisine erişebilmek için kullanılmıştır. Sonuçlar gösterge niteliğindedir.</p>
+      </div>
+
+      <h3>WebTÜFE Yıllık Artış Oranları (Mart 2026)</h3>
+      <div class="veri-tablo-wrap">
+        <table class="veri-tablo">
+          <thead>
+            <tr>
+              <th>Kullanıcı Kalemi</th>
+              <th>WebTÜFE Ana Grubu</th>
+              <th>Yıllık Artış (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gıda ve alkolsüz içecekler</td><td>Gıda ve alkolsüz içecekler</td><td>35,16</td></tr>
+            <tr><td>Alkollü içecekler ve tütün</td><td>Alkollü içecekler, tütün ve tütün ürünleri</td><td>30,29</td></tr>
+            <tr><td>Giyim ve ayakkabı</td><td>Giyim ve ayakkabı</td><td>4,80</td></tr>
+            <tr><td>Kira</td><td>Konut, su, elektrik, gaz ve diğer yakıtlar *</td><td>59,16</td></tr>
+            <tr><td>Elektrik, doğalgaz, su</td><td>Konut, su, elektrik, gaz ve diğer yakıtlar *</td><td>27,65</td></tr>
+            <tr><td>Aidat, ev bakım ve diğer</td><td>Konut, su, elektrik, gaz ve diğer yakıtlar *</td><td>26,50</td></tr>
+            <tr><td>Mobilya ve ev eşyası</td><td>Mobilya, mefruşat ve ev bakım/onarımı</td><td>17,17</td></tr>
+            <tr><td>İlaç, doktor, hastane</td><td>Sağlık</td><td>15,33</td></tr>
+            <tr><td>Akaryakıt</td><td>Ulaştırma *</td><td>39,81</td></tr>
+            <tr><td>Toplu taşıma</td><td>Ulaştırma *</td><td>43,99</td></tr>
+            <tr><td>Uçak bileti</td><td>Ulaştırma *</td><td>75,00</td></tr>
+            <tr><td>Araç bakım ve sigorta</td><td>Ulaştırma *</td><td>29,68</td></tr>
+            <tr><td>Eğitim harcamaları</td><td>Eğitim hizmetleri</td><td>55,97</td></tr>
+            <tr><td>Dışarıda yeme ve içme</td><td>Lokantalar ve konaklama hizmetleri *</td><td>35,86</td></tr>
+            <tr><td>Otel ve tatil</td><td>Lokantalar ve konaklama hizmetleri *</td><td>61,72</td></tr>
+            <tr><td>Kozmetik ve bakım ürünleri</td><td>Kişisel bakım, sosyal koruma ve çeşitli *</td><td>14,57</td></tr>
+            <tr><td>Berber, kuaför, güzellik</td><td>Kişisel bakım, sosyal koruma ve çeşitli *</td><td>75,58</td></tr>
+            <tr><td>Elektronik eşya, telekomünikasyon</td><td>Bilgi ve iletişim</td><td>18,14</td></tr>
+            <tr><td>Eğlence, spor ve kültür</td><td>Eğlence, spor ve kültür</td><td>17,09</td></tr>
+            <tr><td>Sigorta ve finansal hizmetler</td><td>Sigorta ve finansal hizmetler</td><td>27,41</td></tr>
+            <tr class="toplam"><td><strong>Toplam</strong></td><td></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tablo-not">* Bu ana gruplar WebTÜFE tarafından alt kalemler bazında ayrıştırılmış artış oranlarıyla yayımlanmaktadır. Kullanıcı girişleri doğrudan ağırlık işlevi gördüğünden alt kalem ağırlıkları ayrıca kullanılmamaktadır — bkz. §2.</p>
+    </div>
+  </div>
+
+  <!-- ── 02. HESAPLAMA ── -->
+  <div class="bolum" id="hesap">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">02</span>
+        <h2>Hesaplama Çerçevesi</h2>
+      </div>
+
+      <h3>Normalleştirme</h3>
+      <p>Kullanıcının girdiği TL tutarları toplamına bölünerek harcama ağırlıklarına dönüştürülür:</p>
+
+      <div class="formul">
+        <code>w<span class="comment">_i</span> = TL<span class="comment">_i</span> / Σ(TL<span class="comment">_j</span>)   <span class="comment">∀ j ∈ {1, ..., 20}</span></code>
+      </div>
+
+      <p>Sigorta kalemi boş bırakılırsa WebTÜFE sepet ağırlığına (%0,62) göre otomatik tamamlanır ve ardından normalleştirme yapılır:</p>
+
+      <div class="formul">
+        <code>w<span class="comment">_sigorta</span> = Σ(TL<span class="comment">_diğer</span>) × (0,0062 / 0,9938)</code>
+      </div>
+
+      <p>Diğer tüm boş kalemler sıfır olarak işlenir ve normalleştirme dışında tutulur.</p>
+
+      <h3>Laspeyres Kişisel Enflasyon Formülü</h3>
+      <p>Kişisel enflasyon, her kalemin ağırlığı ile o kalemin yıllık fiyat artış oranının çarpımlarının toplamıdır:</p>
+
+      <div class="formul">
+        <code>KişiselTÜFE = Σ<span class="comment">_i</span> (w<span class="comment">_i</span> × π<span class="comment">_i</span>)</code>
+      </div>
+
+      <div class="tanim-listesi">
+        <div class="tanim-satir">
+          <span class="tanim-sembol">w<sub>i</sub></span>
+          <span class="tanim-metin">i. kalemin normalize edilmiş harcama ağırlığı (0 ile 1 arasında, toplam = 1)</span>
+        </div>
+        <div class="tanim-satir">
+          <span class="tanim-sembol">π<sub>i</sub></span>
+          <span class="tanim-metin">i. kalemin WebTÜFE yıllık artış oranı (%, yukarıdaki tablodan)</span>
+        </div>
+        <div class="tanim-satir">
+          <span class="tanim-sembol">Σ</span>
+          <span class="tanim-metin">20 kalem üzerinden toplam</span>
+        </div>
+      </div>
+
+      <p>Bu formül sabit ağırlıklı (Laspeyres tipi) bir fiyat endeksidir: baz dönemdeki harcama dağılımının değişmediği varsayılarak her kalemin fiyat artışı ağırlıklı olarak toplanır. TÜİK'in resmi TÜFE metodolojisiyle aynı çerçevedir; fark, ulusal ortalama ağırlıklar yerine kullanıcının bireysel ağırlıklarının kullanılmasıdır.</p>
+
+      <h3>Geçen Yıl Tutarı</h3>
+      <p>Kullanıcının mevcut harcama toplamının 12 ay önceki değeri ters Laspeyres dönüşümüyle hesaplanır:</p>
+
+      <div class="formul">
+        <code>Geçen Yıl = Toplam / (1 + KişiselTÜFE / 100)</code>
+      </div>
+
+      <p>Bu değer, aynı sepeti 12 ay önce satın almanın maliyetini gösterir. Sepet bileşimi değişmediği varsayılmıştır.</p>
+    </div>
+  </div>
+
+  <!-- ── 03. KALEMLER ── -->
+  <div class="bolum" id="kalemler">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">03</span>
+        <h2>Kalem Yapısı ve Eşleştirme</h2>
+      </div>
+
+      <p>Hesaplayıcı 20 harcama kalemi üzerinden çalışmaktadır. Bu kalemler WebTÜFE'nin ana gruplarıyla doğrudan eşleşmektedir. Bazı ana gruplar (Konut, Ulaşım, Lokanta, Kişisel Bakım) kullanıcıya alt kalemler olarak sunulmuştur; bu ayrıştırma kullanıcının sepet yapısını daha hassas tanımlamasına olanak tanır.</p>
+
+      <p>Sepet karşılaştırması bölümünde 20 kalem, 9 ana kategoriye toplanarak TÜİK resmi sepeti ve HBA bölge ortalamasıyla karşılaştırılır:</p>
+
+      <div class="veri-tablo-wrap">
+        <table class="veri-tablo">
+          <thead>
+            <tr><th>Kategori (9 grup)</th><th>Dahil olan kalemler</th><th>TÜİK ağırlığı (%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gıda ve içecek</td><td>Gıda, alkollü içecekler ve tütün</td><td>27,19</td></tr>
+            <tr><td>Giyim ve ayakkabı</td><td>Giyim ve ayakkabı</td><td>8,06</td></tr>
+            <tr><td>Konut ve faturalar</td><td>Kira, faturalar, aidat/ev bakım, mobilya</td><td>19,32</td></tr>
+            <tr><td>Sağlık</td><td>İlaç, doktor, hastane</td><td>3,16</td></tr>
+            <tr><td>Ulaşım</td><td>Akaryakıt, toplu taşıma, uçak, araç bakım</td><td>16,49</td></tr>
+            <tr><td>Eğitim</td><td>Eğitim harcamaları</td><td>1,86</td></tr>
+            <tr><td>Lokanta ve konaklama</td><td>Dışarıda yeme, otel ve tatil</td><td>11,05</td></tr>
+            <tr><td>Kişisel bakım</td><td>Kozmetik, berber/kuaför</td><td>4,60</td></tr>
+            <tr><td>Diğer</td><td>Elektronik, eğlence, sigorta</td><td>8,27</td></tr>
+            <tr class="toplam"><td><strong>Toplam</strong></td><td></td><td><strong>100,00</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tablo-not">TÜİK ağırlıkları WebTÜFE sepet ağırlıklarından türetilmiştir (Mart 2026).</p>
+    </div>
+  </div>
+
+  <!-- ── 04. ÇIKTILAR ── -->
+  <div class="bolum" id="ciktilar">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">04</span>
+        <h2>Çıktılar ve Yorumlama</h2>
+      </div>
+
+      <table class="cikti-tablo">
+        <thead>
+          <tr><th>Çıktı</th><th>Formül / Kaynak</th><th>Açıklama</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kişisel enflasyon (%)</td>
+            <td><code>Σ(w_i × π_i)</code></td>
+            <td>Kullanıcının harcama dağılımıyla hesaplanan Laspeyres enflasyon oranı.</td>
+          </tr>
+          <tr>
+            <td>TÜİK ana endeksi (%)</td>
+            <td>Sabit: 30,87</td>
+            <td>Mart 2026 resmi TÜFE değeri. Karşılaştırma referansıdır.</td>
+          </tr>
+          <tr>
+            <td>Kişisel − TÜİK farkı (pp)</td>
+            <td><code>KişiselTÜFE − 30,87</code></td>
+            <td>Pozitif: resmi endeksin üzerinde yaşanan enflasyon. Negatif: altında.</td>
+          </tr>
+          <tr>
+            <td>Sizin tahmininiz (%)</td>
+            <td>Adım 1 girdisi</td>
+            <td>Kullanıcının hesaplama öncesinde bildirdiği enflasyon algısı. Boşsa "—".</td>
+          </tr>
+          <tr>
+            <td>Tahmin − gerçek fark (pp)</td>
+            <td><code>Tahmin − KişiselTÜFE</code></td>
+            <td>Algı ile hesaplanan kişisel enflasyon arasındaki fark. ±2 pp içi yakın, dışı sapma.</td>
+          </tr>
+          <tr>
+            <td>12 ay önceki tutar (₺)</td>
+            <td><code>Toplam / (1 + KişiselTÜFE/100)</code></td>
+            <td>Aynı sepeti 12 ay önce satın almanın maliyeti.</td>
+          </tr>
+          <tr>
+            <td>Katkı puanı (pp)</td>
+            <td><code>w_i × π_i</code></td>
+            <td>Her kalemin toplam kişisel enflasyona katkısı. Toplamı KişiselTÜFE'ye eşittir.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="uyari">
+        <p><strong>Sapma yönü hakkında:</strong> Kişisel enflasyonun TÜİK endeksinden yüksek çıkması, yanlışlık değil yapısal bir farklılığa işaret eder. Kira ve gıda ağırlığı yüksek haneler — özellikle düşük ve orta gelir grupları — yüksek enflasyon dönemlerinde resmi endeksin üzerinde bir maliyet artışıyla karşılaşır. Bu, TÜİK'in kullandığı plutokratik ağırlıklandırmanın doğal bir sonucudur.<sup>1</sup></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 05. HBA ── -->
+  <div class="bolum" id="hba">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">05</span>
+        <h2>HBA Referans Verileri</h2>
+      </div>
+
+      <p>Sepet karşılaştırması bölümünde "Bölge/gelir grubu ortalaması (TÜİK)" olarak gösterilen değerler TÜİK'in Hanehalkı Bütçe Anketi'nden (HBA) alınmaktadır. HBA, Türkiye'de hanehalkının tüketim harcamalarını bölge ve gelir grubuna göre ayrıştıran yıllık bir ankettir. Bu araçta 2024 yılı bölgesel verileri kullanılmaktadır.</p>
+
+      <p>Aşağıdaki tablo 12 İBBS-1 bölgesi için 9 kategori bazında harcama dağılımını göstermektedir (%):</p>
+
+      <div class="veri-tablo-wrap">
+        <table class="veri-tablo">
+          <thead>
+            <tr>
+              <th>Kategori</th>
+              <th>TR1</th><th>TR2</th><th>TR3</th><th>TR4</th><th>TR5</th><th>TR6</th>
+              <th>TR7</th><th>TR8</th><th>TR9</th><th>TRA</th><th>TRB</th><th>TRC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gıda ve içecek</td><td>18,37</td><td>22,76</td><td>22,78</td><td>22,46</td><td>20,71</td><td>24,10</td><td>27,04</td><td>28,87</td><td>24,52</td><td>32,07</td><td>33,00</td><td>31,77</td></tr>
+            <tr><td>Giyim ve ayakkabı</td><td>4,99</td><td>4,75</td><td>4,92</td><td>5,34</td><td>4,81</td><td>4,86</td><td>5,29</td><td>4,83</td><td>4,96</td><td>6,23</td><td>7,41</td><td>6,69</td></tr>
+            <tr><td>Konut ve faturalar</td><td>32,44</td><td>28,68</td><td>31,04</td><td>28,98</td><td>31,90</td><td>29,61</td><td>29,44</td><td>28,78</td><td>30,01</td><td>25,86</td><td>28,05</td><td>30,92</td></tr>
+            <tr><td>Sağlık</td><td>2,31</td><td>1,91</td><td>2,36</td><td>2,13</td><td>2,03</td><td>2,79</td><td>2,86</td><td>1,69</td><td>1,45</td><td>1,35</td><td>1,37</td><td>2,34</td></tr>
+            <tr><td>Ulaşım</td><td>21,78</td><td>24,26</td><td>21,50</td><td>22,85</td><td>23,26</td><td>21,80</td><td>20,91</td><td>20,64</td><td>23,06</td><td>20,34</td><td>16,43</td><td>14,56</td></tr>
+            <tr><td>Eğitim</td><td>2,05</td><td>1,01</td><td>1,14</td><td>0,95</td><td>1,70</td><td>1,29</td><td>1,20</td><td>0,79</td><td>0,71</td><td>0,48</td><td>0,59</td><td>0,77</td></tr>
+            <tr><td>Lokanta ve konaklama</td><td>7,77</td><td>5,99</td><td>6,39</td><td>6,70</td><td>5,69</td><td>5,69</td><td>4,17</td><td>5,05</td><td>5,37</td><td>3,99</td><td>3,39</td><td>3,46</td></tr>
+            <tr><td>Kişisel bakım</td><td>3,80</td><td>3,46</td><td>3,37</td><td>3,75</td><td>3,39</td><td>3,47</td><td>2,84</td><td>3,07</td><td>3,51</td><td>4,04</td><td>3,45</td><td>2,70</td></tr>
+            <tr><td>Diğer</td><td>6,49</td><td>7,18</td><td>6,50</td><td>6,84</td><td>6,51</td><td>6,39</td><td>6,25</td><td>6,29</td><td>6,41</td><td>5,64</td><td>6,31</td><td>6,79</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 32px;">
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR1</span> İstanbul</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR2</span> Batı Marmara</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR3</span> Ege</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR4</span> Doğu Marmara</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR5</span> Batı Anadolu</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR6</span> Akdeniz</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR7</span> Orta Anadolu</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR8</span> Batı Karadeniz</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TR9</span> Doğu Karadeniz</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TRA</span> Kuzeydoğu Anadolu</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TRB</span> Ortadoğu Anadolu</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);line-height:1.8;"><span style="color:var(--accent)">TRC</span> Güneydoğu Anadolu</div>
+      </div>
+      <p class="tablo-not">Kaynak: TÜİK Hanehalkı Tüketim Harcaması (Bölgesel), 2024. Konut kategorisi "Konut ve kira" + "Mobilya, ev aletleri ve ev bakım hizmetleri" toplamını; Diğer kategorisi "Bilgi ve iletişim" + "Eğlence, spor ve kültür" + "Sigorta ve finansal hizmetler" toplamını kapsamaktadır.</p>
+
+      <h3>Gelir Dilimi Eşikleri</h3>
+      <p>Gelir dilimi, kullanıcının girdiği toplam aylık harcama tutarına göre otomatik olarak belirlenir. Eşikler HGYKA 2022 lognormal dağılım parametrelerinin TÜFEile ölçeklenmesiyle (çarpan: ×5,56, Mart 2022'den Mart 2026'ya kümülatif artış) türetilmiştir:</p>
+
+      <div class="veri-tablo-wrap">
+        <table class="veri-tablo">
+          <thead><tr><th>Dilim</th><th>Aylık harcama eşiği</th><th>TÜİK %20'lik grubu</th></tr></thead>
+          <tbody>
+            <tr><td>1. dilim</td><td>45.000 ₺ ve altı</td><td>1. %20 (en düşük)</td></tr>
+            <tr><td>2. dilim</td><td>45.000–71.000 ₺</td><td>2. %20</td></tr>
+            <tr><td>3. dilim</td><td>71.000–105.000 ₺</td><td>3. %20</td></tr>
+            <tr><td>4. dilim</td><td>105.000–164.000 ₺</td><td>4. %20</td></tr>
+            <tr><td>5. dilim</td><td>164.000 ₺ ve üzeri</td><td>5. %20 (en yüksek)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tablo-not">Bu eşikler resmi TÜİK yayını değildir. Harcama tutarı gelirin proxy'si olarak kullanılmaktadır; bu yaklaşımın sınırlılıkları §6'da açıklanmaktadır.</p>
+    </div>
+  </div>
+
+  <!-- ── 06. LİMİTLER ── -->
+  <div class="bolum" id="limitler">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">06</span>
+        <h2>Metodolojik Sınırlılıklar</h2>
+      </div>
+
+      <p>Bu araç enflasyon ölçümünü kişisel olarak anlamlı kılmak için tasarlanmıştır. Ancak aşağıdaki sınırlılıklar sonuçların yorumlanmasında göz önünde bulundurulmalıdır:</p>
+
+      <ul class="limit-liste">
+        <li class="limit-item">
+          <span class="limit-num">1</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">Sabit ağırlık varsayımı</div>
+            <div class="limit-acik">Laspeyres endeksi harcama kalıplarının dönem içinde değişmediğini varsayar. Yüksek enflasyon dönemlerinde tüketiciler pahalı kalemlerden ucuz alternatiflere yönelir (substitüsyon etkisi). Bu araç bu davranışı yakalayamaz ve kişisel enflasyonu olduğundan yüksek gösterebilir.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">2</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">Kullanıcı beyanına dayalı ağırlıklar</div>
+            <div class="limit-acik">Harcama ağırlıkları kullanıcının bildirdiği tutarlara dayanmaktadır. Hafıza yanılgısı, yuvarlama ve harcama kategorilerinin yorumlanmasındaki farklılıklar ölçüm hatasına yol açabilir.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">3</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">WebTÜFE alt grup ağırlıkları</div>
+            <div class="limit-acik">Konut, Ulaşım, Lokanta ve Kişisel Bakım ana grupları birden fazla alt kaleme ayrılmıştır; ancak WebTÜFE bu alt kalemlerin sepet içindeki resmi ağırlıklarını yayımlamamaktadır. Kullanıcı girişleri bu ağırlıkların proxy'si olarak kullanılmaktadır.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">4</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">Plutokratik ağırlıklandırma</div>
+            <div class="limit-acik">TÜİK'in resmi endeksi harcama miktarları üzerinden ağırlıklandırma yapar: daha fazla harcayan hane endekste daha fazla ağırlık taşır. Bu araç kullanıcının kendi dağılımını girmesiyle demokratik ağırlıklandırmaya yaklaşmaktadır; ancak fiyat verisi WebTÜFE'nin bu yapıyı yansıtıp yansıtmadığı ayrıca doğrulanmamıştır.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">5</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">HBA veri yılı</div>
+            <div class="limit-acik">Bölgesel harcama karşılaştırması TÜİK'in 2024 HBA verisine dayanmaktadır. 2025 ve 2026 verisi yayımlandığında güncellenecektir.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">6</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">Gelir dilimi proxy'si</div>
+            <div class="limit-acik">Gelir dilimi, kullanıcının bildirdiği aylık harcama toplamından otomatik tahmin edilmektedir. Harcama ile gelir arasındaki ilişki haneden haneye önemli ölçüde farklılaşabilir; tasarruf oranı, borç geri ödemesi ve transfer gelirleri bu tahmini sapıtabilir.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">7</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">Sigorta otomatik tamamlama</div>
+            <div class="limit-acik">Kullanıcı sigorta ve finansal hizmetler kalemini boş bırakırsa WebTÜFE sepet ağırlığı (%0,62) proxy olarak kullanılır. Gerçek sigorta harcaması bundan önemli ölçüde farklılaşabilir.</div>
+          </div>
+        </li>
+        <li class="limit-item">
+          <span class="limit-num">8</span>
+          <div class="limit-icerik">
+            <div class="limit-baslik">Yalnızca yıllık değişim</div>
+            <div class="limit-acik">Bu araç yalnızca yıllık fiyat değişim oranlarını kullanmaktadır. Aylık değişim ve kümülatif endeks hesabı sonraki aşamada eklenecektir.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ── 08. VERİ GİZLİLİĞİ ── -->
+  <div class="bolum" id="gizlilik">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">08</span>
+        <h2>Veri Gizliliği</h2>
+      </div>
+
+      <p>Bu araç hesaplama ve anket verilerini araştırma amacıyla toplamaktadır. Toplanan veriler yalnızca bu projeye ait akademik çalışmalar için kullanılır; üçüncü taraflarla paylaşılmaz, ticari amaçla işlenmez.</p>
+
+      <h3 class="alt-baslik">Ne toplanır</h3>
+      <ul class="gizlilik-liste">
+        <li><strong>Harcama dağılımı:</strong> Girilen kategori tutarları veya yüzdeler (TL değerleri dahil).</li>
+        <li><strong>Hesaplama sonucu:</strong> Kişisel enflasyon oranı, seçilen bölge, toplam harcama.</li>
+        <li><strong>Beklenti soruları:</strong> Geçmiş 12 ay algısı ve gelecek 12 ay beklentisi.</li>
+        <li><strong>Anket cevapları:</strong> Finansal okuryazarlık soruları, güven ölçümleri, haber kaynağı tercihleri ve demografik bilgiler (yaş grubu, cinsiyet, eğitim, meslek).</li>
+        <li><strong>Oturum kimliği (sid):</strong> Tarayıcınızda otomatik üretilen anonim bir tanımlayıcı. Cihaza bağlıdır, kişiye değil.</li>
+      </ul>
+
+      <h3 class="alt-baslik">Ne toplanmaz</h3>
+      <ul class="gizlilik-liste">
+        <li>İsim, e-posta, telefon numarası veya herhangi bir iletişim bilgisi.</li>
+        <li>IP adresi veya konum verisi.</li>
+        <li>Tarayıcı geçmişi veya diğer sitelerden bilgi.</li>
+      </ul>
+
+      <h3 class="alt-baslik">Oturum kimliği (sid) hakkında</h3>
+      <p>Sayfa ilk yüklendiğinde tarayıcınızda rastgele bir oturum kimliği üretilir ve <code>localStorage</code>'da saklanır. Bu kimlik farklı ziyaretlerinizden gelen verileri eşleştirmek için kullanılır — sizi kişisel olarak tanımlamaz. Tarayıcı verilerini temizlediğinizde sid sıfırlanır ve yeni bir tanımlayıcı üretilir.</p>
+
+      <h3 class="alt-baslik">Kayıtlı sepet</h3>
+      <p>"Sepetimi Kaydet" butonuna tıkladığınızda harcama dağılımınız hem tarayıcınızda hem de araştırma veri tabanında saklanır. Bu özellik, her ziyarette verileri yeniden girme zorunluluğunu ortadan kaldırmak için tasarlanmıştır. Sepetinizi güncellediğinizde yeni kayıt eklenir, eski kayıt silinmez — araştırma amacıyla zaman içindeki değişim izlenir.</p>
+    </div>
+  </div>
+
+  <!-- ── 07. KAYNAKÇA ── -->
+  <div class="bolum" id="kaynakca">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="bolum-num">07</span>
+        <h2>Kaynakça</h2>
+      </div>
+
+      <ul class="ref-liste">
+        <li data-num="1">
+          Bruine de Bruin, W., van der Klaauw, W., Downs, J. S., Fischhoff, B., Topa, G., &amp; Armantier, O. (2010). Expectations of inflation: The role of demographic variables, expectation formation, and financial literacy. <em>Journal of Consumer Affairs</em>, <em>44</em>(2), 381–402. <a href="https://doi.org/10.1111/j.1745-6606.2010.01174.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1745-6606.2010.01174.x</a>
+        </li>
+        <li data-num="2">
+          D'Acunto, F., Malmendier, U., Ospina, J., &amp; Weber, M. (2021). Exposure to grocery prices and inflation expectations. <em>Journal of Political Economy</em>, <em>129</em>(5), 1615–1639. <a href="https://doi.org/10.1086/713192" target="_blank" rel="noopener">https://doi.org/10.1086/713192</a>
+        </li>
+        <li data-num="3">
+          D'Acunto, F., De Fiore, F., Sandri, D., &amp; Weber, M. (2025). A global survey of household perceptions and expectations. <em>BIS Quarterly Review</em>, September 2025, 33–48. <a href="https://www.bis.org/publ/qtrpdf/r_qt2509e.htm" target="_blank" rel="noopener">https://www.bis.org/publ/qtrpdf/r_qt2509e.htm</a>
+        </li>
+        <li data-num="4">
+          Koç Üniversitesi–KONDA. (2025). <em>Tüketici Enflasyon Beklentileri Anketi (TEBA): Mart 2026 sonuçları</em>. Koç Üniversitesi.
+        </li>
+        <li data-num="5">
+          Pedersen, M., &amp; Pérez, D. (2025). Financial literacy and the impact of central bank communication on consumer inflation expectations. <em>Borsa Istanbul Review</em>, <em>25</em>, 53–58. <a href="https://doi.org/10.1016/j.bir.2024.09.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.bir.2024.09.005</a>
+        </li>
+        <li data-num="6">
+          Türkiye Cumhuriyet Merkez Bankası. (2026). <em>Beklenti Anketi sonuçları</em>. <a href="https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/beklenti+anketi" target="_blank" rel="noopener">https://www.tcmb.gov.tr</a>
+        </li>
+        <li data-num="7">
+          TÜİK. (2024). <em>Hanehalkı tüketim harcaması (bölgesel), 2024</em>. Türkiye İstatistik Kurumu. <a href="https://www.tuik.gov.tr" target="_blank" rel="noopener">https://www.tuik.gov.tr</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container-wide">
+      <div class="footer-inner">
+        <span class="footer-note">kisiseltufe.com · Bağımsız araştırma projesi</span>
+        <span class="footer-note">
+          Herhangi bir istatistik kurumuyla bağlantısı yoktur ·
+          <a href="https://www.linkedin.com/company/kisiseltufe/" target="_blank" rel="noopener">LinkedIn</a>
+        </span>
+      </div>
     </div>
   </footer>
 
   <script>
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    (function() {
+      const burger = document.getElementById('nav-burger');
+      const mobileNav = document.getElementById('nav-mobile');
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        mobileNav.classList.toggle('open');
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-    revealEls.forEach(el => observer.observe(el));
-    document.querySelectorAll('.content-header').forEach(el => {
-      setTimeout(() => el.classList.add('visible'), 80);
-    });
-
-    // Active sidebar link on scroll
-    const sections = document.querySelectorAll('.doc-section');
-    const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
-    const scrollObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          sidebarLinks.forEach(l => l.classList.remove('active'));
-          const active = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
-          if (active) active.classList.add('active');
-        }
+      mobileNav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          burger.classList.remove('open');
+          mobileNav.classList.remove('open');
+        });
       });
-    }, { threshold: 0.4 });
-    sections.forEach(s => scrollObs.observe(s));
+    })();
   </script>
+
 </body>
 </html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takipte Kal — Kişisel Enflasyon Hesaplayıcı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1a1a18;
+      --ink-mid:    #3d3d39;
+      --ink-light:  #6b6b65;
+      --ink-faint:  #9a9a94;
+      --paper:      #faf9f6;
+      --paper-warm: #f3f1eb;
+      --rule:       #dddbd4;
+      --accent:     #c0392b;
+      --mono:       'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .container-wide { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink-faint);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-burger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--ink); transition: transform 0.2s, opacity 0.2s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile { display: none; border-top: 1px solid var(--rule); }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { list-style: none; padding: 8px 24px 16px; }
+    .nav-mobile ul li { border-bottom: 1px solid var(--rule); }
+    .nav-mobile ul li:last-child { border-bottom: none; }
+    .nav-mobile ul li a {
+      display: block; padding: 12px 0;
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink-light);
+    }
+    .nav-mobile ul li a:hover { color: var(--ink); }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+    }
+
+    .takip-kart {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .proje-etiket {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 28px;
+    }
+
+    .ana-baslik {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .aciklama {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink-light);
+      margin-bottom: 48px;
+    }
+
+    /* ── BUTONLAR ── */
+    .btn-grup {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .btn-birincil {
+      display: block;
+      padding: 16px 24px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-birincil:hover { background: var(--ink-mid); }
+    .btn-birincil.pasif {
+      background: var(--rule);
+      color: var(--ink-faint);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .btn-ikincil-grup {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-ikincil {
+      display: block;
+      padding: 13px 16px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-mid);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ikincil:hover { border-color: var(--ink-mid); color: var(--ink); }
+
+    /* ── AYRAÇ ── */
+    .ayrac {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 0 auto 32px;
+      width: 48px;
+    }
+
+    /* ── NÜDGE ── */
+    .nudge {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 20px 24px;
+      text-align: center;
+    }
+    footer p {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+    }
+    footer a { color: var(--ink-faint); text-decoration: none; }
+    footer a:hover { color: var(--ink-light); }
+
+    @media (max-width: 740px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      main { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
+        <ul class="nav-links">
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="sonuc.html">Sonuçlarım</a></li>
+          <li><a href="metodoloji.html">Metodoloji</a></li>
+        </ul>
+        <button class="nav-burger" id="nav-burger" aria-label="Menüyü aç">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav-mobile" id="nav-mobile">
+        <ul>
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="sonuc.html">Sonuçlarım</a></li>
+          <li><a href="metodoloji.html">Metodoloji</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── İÇERİK ── -->
+  <main>
+    <div class="takip-kart">
+
+      <span class="proje-etiket">Kişisel Enflasyon Hesaplayıcı</span>
+
+      <h1 class="ana-baslik">Rakamlar her ay güncellenir.<br>Takipte kal.</h1>
+
+      <p class="aciklama">
+        TÜİK verileri her ay yayımlanır. Sepetini bir kez kaydettin mi,
+        bir sonraki güncellemede tek tıkla kendi enflasyonunu yeniden hesaplayabilirsin.
+      </p>
+
+      <div class="btn-grup">
+
+        <!-- LinkedIn — henüz hazır değil -->
+        <a class="btn-birincil pasif" aria-disabled="true">
+          LinkedIn — yakında
+        </a>
+
+        <div class="btn-ikincil-grup">
+          <a class="btn-ikincil" href="https://www.instagram.com/kisiseltufe" target="_blank" rel="noopener">
+            Instagram
+          </a>
+          <a class="btn-ikincil" href="https://x.com/kisiseltufe" target="_blank" rel="noopener">
+            X (Twitter)
+          </a>
+        </div>
+
+      </div>
+
+      <hr class="ayrac">
+
+      <p class="nudge">
+        Her ayın ilk haftasında yeni veri yayımlanır.<br>
+        Bir hatırlatıcı kur, rakamı kaçırma.
+      </p>
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>
+      <a href="index.html">Ana sayfa</a>
+      &nbsp;·&nbsp;
+      <a href="metodoloji.html">Metodoloji</a>
+      &nbsp;·&nbsp;
+      Ceteris Research, 2026
+    </p>
+  </footer>
+
+  <script>
+    (function() {
+      const burger = document.getElementById('nav-burger');
+      const mobileNav = document.getElementById('nav-mobile');
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        mobileNav.classList.toggle('open');
+      });
+      mobileNav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          burger.classList.remove('open');
+          mobileNav.classList.remove('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

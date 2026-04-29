@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonuçlarınız — kisiseltufe.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:        #1a1a18;
+      --ink-mid:    #3d3d39;
+      --ink-light:  #6b6b65;
+      --ink-faint:  #9a9a94;
+      --paper:      #faf9f6;
+      --paper-warm: #f3f1eb;
+      --rule:       #dddbd4;
+      --accent:     #c0392b;
+      --green:      #1a5c3a;
+      --mono:       'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 18px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-mid); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* HAMBURGER */
+    .nav-burger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; margin-left: 16px; }
+    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--ink-mid); transition: transform 0.25s, opacity 0.25s; }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile { display: none; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { list-style: none; padding: 8px 24px 16px; }
+    .nav-mobile ul li { border-bottom: 1px solid var(--rule); }
+    .nav-mobile ul li:last-child { border-bottom: none; }
+    .nav-mobile ul li a { display: block; padding: 13px 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; }
+    .nav-mobile ul li a:hover { color: var(--ink); }
+
+    /* BÖLÜM 1 — HERO */
+    .hero-sonuc { background: var(--ink); color: var(--paper); padding: 72px 0 56px; }
+    .hero-sonuc .label { color: rgba(255,255,255,0.4); }
+    .hero-oran { font-family: 'Playfair Display', serif; font-size: clamp(4rem, 10vw, 7rem); font-weight: 700; line-height: 1; color: var(--accent); letter-spacing: -0.03em; margin: 16px 0 8px; }
+    .hero-alt { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.35); margin-bottom: 40px; }
+    .hero-kart-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); }
+    .hero-kart { background: rgba(255,255,255,0.04); padding: 22px 18px; }
+    .hero-kart-etiket { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); display: block; margin-bottom: 10px; line-height: 1.5; }
+    .hero-kart-deger { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--paper); line-height: 1; }
+    .hero-kart-deger.c-yukari { color: #e99; }
+    .hero-kart-deger.c-asagi  { color: #9d9; }
+    .hero-kart-deger.c-muted  { color: rgba(255,255,255,0.25); }
+    .hero-kart-alt { font-family: var(--mono); font-size: 0.55rem; color: rgba(255,255,255,0.2); margin-top: 6px; display: block; }
+    .hero-microcopy { font-family: var(--mono); font-size: 0.59rem; color: rgba(255,255,255,0.2); margin-top: 24px; line-height: 1.65; }
+
+    /* BÖLÜMLER */
+    .bolum { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+    .bolum:last-of-type { border-bottom: none; }
+    .bolum-baslik { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; color: var(--ink); margin: 14px 0 28px; }
+
+    /* BÖLÜM 2 — GEÇEN YIL */
+    .maliyet-kutu { background: var(--paper-warm); padding: 28px 32px; border-left: 3px solid var(--rule); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.12rem; color: var(--ink-mid); line-height: 1.75; }
+    .maliyet-kutu strong { font-style: normal; color: var(--ink); }
+
+    /* BÖLÜM 3 — AYRIŞ */
+    .ayrisma-metin { font-size: 1rem; color: var(--ink-mid); line-height: 1.85; max-width: 680px; }
+    .ayrisma-metin strong { color: var(--ink); }
+
+    /* BÖLÜM 4 — KALEMLER */
+    .kalem-tablo { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+    .kalem-tablo thead th { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); padding: 8px 12px; border-bottom: 1px solid var(--ink); text-align: right; }
+    .kalem-tablo thead th:first-child { text-align: left; }
+    .kalem-tablo tbody td { padding: 13px 12px; border-bottom: 1px solid var(--rule); font-size: 0.88rem; color: var(--ink); text-align: right; font-family: var(--mono); }
+    .kalem-tablo tbody td:first-child { text-align: left; font-family: 'Source Serif 4', serif; font-size: 0.95rem; }
+    .kalem-tablo tbody tr:last-child td { border-bottom: none; }
+    .kalem-tablo .katki { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--accent); text-align: right; }
+    .kalem-tablo .c-faint { color: var(--ink-faint); }
+    details summary { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); cursor: pointer; margin-top: 16px; display: inline-block; border-bottom: 1px solid var(--rule); padding-bottom: 2px; list-style: none; }
+    details summary:hover { color: var(--ink); }
+    details summary::-webkit-details-marker { display: none; }
+
+    /* BÖLÜM 5 — SEZGİ TESTİ */
+    .sezgi-layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; margin-bottom: 32px; }
+    .sezgi-skor-kutu { background: var(--ink); padding: 28px 24px; }
+    .sezgi-skor-num { font-family: 'Playfair Display', serif; font-size: 4.5rem; font-weight: 700; color: var(--paper); line-height: 1; }
+    .sezgi-skor-birim { font-family: var(--mono); font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .sezgi-bar-wrap { height: 3px; background: rgba(255,255,255,0.1); margin: 16px 0 8px; }
+    .sezgi-bar-ic { height: 100%; background: var(--accent); transition: width 1.2s cubic-bezier(.4,0,.2,1); width: 0%; }
+    .sezgi-dogru { font-family: var(--mono); font-size: 0.6rem; color: rgba(255,255,255,0.3); }
+    .sezgi-etiket { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
+    .sezgi-acik { font-size: 0.95rem; color: var(--ink-mid); line-height: 1.75; margin-bottom: 20px; }
+    .sezgi-sorular { border: 1px solid var(--rule); margin-top: 28px; }
+    .sezgi-sorular-baslik { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--paper-warm); }
+    .sezgi-soru-satir { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-bottom: 1px solid var(--rule); gap: 12px; }
+    .sezgi-soru-satir:last-child { border-bottom: none; }
+    .sezgi-soru-no { font-family: var(--mono); font-size: 0.6rem; color: var(--ink-faint); flex-shrink: 0; width: 20px; }
+    .sezgi-soru-konu { font-size: 0.9rem; color: var(--ink); flex: 1; }
+    .sezgi-soru-sonuc { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; flex-shrink: 0; font-weight: 500; }
+    .sezgi-soru-sonuc.dogru  { color: var(--green); }
+    .sezgi-soru-sonuc.yanlis { color: var(--accent); }
+    .sezgi-skip-cta { padding: 24px 28px; border: 1px solid var(--rule); background: var(--paper-warm); max-width: 480px; }
+    .sezgi-skip-cta p { font-size: 0.9rem; color: var(--ink-light); margin-bottom: 18px; line-height: 1.65; }
+
+    /* BÖLÜM 6 — PAYLAŞ */
+    .paylasim-kart { background: var(--ink); padding: 36px 40px; max-width: 500px; margin-bottom: 24px; }
+    .paylasim-logo { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 24px; }
+    .paylasim-oran { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+    .paylasim-etiket { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); display: block; margin-bottom: 20px; }
+    .paylasim-satir { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.08); font-family: var(--mono); font-size: 0.63rem; gap: 16px; }
+    .paylasim-satir-etiket { color: rgba(255,255,255,0.3); }
+    .paylasim-satir-deger { color: var(--paper); }
+    .paylasim-satir-deger.c-yukari { color: #e99; }
+    .paylasim-satir-deger.c-asagi  { color: #9d9; }
+    .btn-indir { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: 13px 28px; cursor: pointer; transition: all 0.2s; display: inline-block; }
+    .btn-indir:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ORTAK */
+    .dipnot { font-family: var(--mono); font-size: 0.61rem; color: var(--ink-faint); margin-top: 14px; line-height: 1.6; }
+    .bos-wrap { padding: 100px 0; text-align: center; }
+    .bos-wrap p { color: var(--ink-light); margin-bottom: 28px; }
+    .cta-satir { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-ana { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: 14px 28px; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-ana:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-ikincil { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: var(--ink-light); border: 1px solid var(--rule); padding: 14px 28px; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-ikincil:hover { border-color: var(--ink-faint); color: var(--ink); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--rule); padding: 32px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-note { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--ink-faint); }
+    .footer-note a { color: var(--ink-faint); text-decoration: none; }
+    .footer-note a:hover { color: var(--ink-light); }
+
+    @media (max-width: 720px) {
+      .sezgi-layout { grid-template-columns: 1fr; }
+      .nav-links  { display: none; }
+      .nav-burger { display: flex; }
+      .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .kalem-tablo thead th:nth-child(2),
+      .kalem-tablo tbody td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container-wide">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
+      <ul class="nav-links">
+        <li><a href="hesapla.html">Hesapla</a></li>
+        <li><a href="proje.html">Proje</a></li>
+        <li><a href="metodoloji.html">Metodoloji</a></li>
+      </ul>
+      <button class="nav-burger" id="nav-burger" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile">
+      <ul>
+        <li><a href="hesapla.html">Hesapla</a></li>
+        <li><a href="proje.html">Proje</a></li>
+        <li><a href="metodoloji.html">Metodoloji</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="icerik"></div>
+
+<footer>
+  <div class="container-wide">
+    <div class="footer-inner">
+      <span class="footer-note">kisiseltufe.com · Bağımsız araştırma projesi</span>
+      <span class="footer-note">
+        Herhangi bir istatistik kurumuyla bağlantısı yoktur ·
+        <a href="metodoloji.html">Metodoloji</a> ·
+        <a href="https://www.linkedin.com/company/kisiseltufe/" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── VERİ ── */
+const KALEMLER = [
+  { key:'gida',       label:'Gıda ve alkolsüz içecekler',      grup:'Gıda ve içecek',        oran:35.16 },
+  { key:'alkol',      label:'Alkollü içecekler ve tütün',       grup:'Gıda ve içecek',        oran:30.29 },
+  { key:'giyim',      label:'Giyim ve ayakkabı',                grup:'Giyim ve ayakkabı',     oran:4.80  },
+  { key:'kira',       label:'Kira',                             grup:'Konut ve faturalar',    oran:59.16 },
+  { key:'fatura',     label:'Faturalar',                        grup:'Konut ve faturalar',    oran:27.65 },
+  { key:'evbakim',    label:'Aidat / ev bakım',                 grup:'Konut ve faturalar',    oran:26.50 },
+  { key:'mobilya',    label:'Mobilya ve ev eşyası',             grup:'Konut ve faturalar',    oran:17.17 },
+  { key:'saglik',     label:'Sağlık masrafları',                grup:'Sağlık',                oran:15.33 },
+  { key:'yakit',      label:'Akaryakıt',                        grup:'Ulaşım',                oran:39.81 },
+  { key:'toplu',      label:'Toplu taşıma',                     grup:'Ulaşım',                oran:43.99 },
+  { key:'ucak',       label:'Uçak bileti',                      grup:'Ulaşım',                oran:75.00 },
+  { key:'arac',       label:'Araç bakım ve sigorta',            grup:'Ulaşım',                oran:29.68 },
+  { key:'egitim',     label:'Eğitim masrafları',                grup:'Eğitim',                oran:55.97 },
+  { key:'yeme',       label:'Dışarıda yeme-içme',              grup:'Lokanta ve konaklama',  oran:35.86 },
+  { key:'otel',       label:'Tatil / otel',                     grup:'Lokanta ve konaklama',  oran:61.72 },
+  { key:'kozmetik',   label:'Kozmetik / bakım ürünleri',        grup:'Kişisel bakım',         oran:14.57 },
+  { key:'kuafor',     label:'Kuaför',                           grup:'Kişisel bakım',         oran:75.58 },
+  { key:'elektronik', label:'Telefon, internet ve elektronik',  grup:'Diğer',                 oran:18.14 },
+  { key:'eglence',    label:'Eğlence, spor ve kültür',         grup:'Diğer',                 oran:17.09 },
+  { key:'sigorta',    label:'Sigorta ve finansal hizmetler',   grup:'Diğer',                 oran:32.93 },
+];
+
+const CAT_GRUPLARI = [
+  { label:'Gıda ve içecek',        keys:['gida','alkol'] },
+  { label:'Giyim ve ayakkabı',     keys:['giyim'] },
+  { label:'Konut ve faturalar',    keys:['kira','fatura','evbakim','mobilya'] },
+  { label:'Sağlık',                keys:['saglik'] },
+  { label:'Ulaşım',               keys:['yakit','toplu','ucak','arac'] },
+  { label:'Eğitim',               keys:['egitim'] },
+  { label:'Lokanta ve konaklama', keys:['yeme','otel'] },
+  { label:'Kişisel bakım',        keys:['kozmetik','kuafor'] },
+  { label:'Diğer',                keys:['elektronik','eglence','sigorta'] },
+];
+
+const TUIK_CAT = {
+  'Gıda ve içecek':27.19, 'Giyim ve ayakkabı':8.06, 'Konut ve faturalar':19.32,
+  'Sağlık':3.16, 'Ulaşım':16.49, 'Eğitim':1.86, 'Lokanta ve konaklama':11.05,
+  'Kişisel bakım':4.60, 'Diğer':8.27,
+};
+
+const DOGRU = { l1:'A', l2:'A', l3:'C', l4:'B', l5:'C', l6:'A' };
+const KONULAR = {
+  l1:'Faiz mekanizması', l2:'Kur geçişkenliği', l3:'Beklenti etkisi',
+  l4:'Bileşik artış', l5:'Enflasyon dağılımı', l6:'TCMB görevi'
+};
+
+/* ── FORMAT ── */
+const fmt    = n => n.toFixed(1).replace('.', ',');
+const fmtPct = n => '%' + fmt(n);
+const fmtTL  = n => Math.round(n).toLocaleString('tr-TR') + ' ₺';
+const fmtFrk = n => (n >= 0 ? '+' : '') + fmt(n) + ' p';
+
+/* ── SEZGİ YORUM ── */
+function sezgiYorum(ham) {
+  if (ham === 6) return 'Tüm soruları doğru yanıtladınız. Enflasyon dinamiklerini, para politikası mekanizmalarını ve kurumsal yapıyı tutarlı biçimde kavrıyorsunuz. Bu gruptaki bireyler enflasyon beklentilerini profesyonel tahminlere en yakın biçimde kalibre eder.';
+  if (ham >= 4)  return 'Güçlü bir enflasyon sezgisi profili. Temel mekanizmaları doğru kavrıyorsunuz; yalnızca bir ya da iki noktada belirsizlik var. Bu düzeydeki bireyler beklentilerini daha iyi kalibre etme eğiliminde olsa da haber kaynağı ve geçmiş deneyim de belirleyici rol oynar.';
+  if (ham >= 2)  return 'Enflasyonun temel dinamiklerini kısmen kavramışsınız; bazı mekanizmalar belirsiz kalıyor. Bu gruptaki bireylerin beklenti sapmasına ve fiyat algısının kaybolmasına daha açık olduğu görülmektedir.';
+  return 'Enflasyon mekanizmaları ve kurumsal yapı hakkında bilgi açıkları var. Beklentiler kişisel fiyat deneyimlerine ya da haber akışına daha fazla bağlanıyor olabilir.';
+}
+
+/* ── RENDER ── */
+function render() {
+  const raw   = localStorage.getItem('ktf_sonuc');
+  const veri  = raw ? JSON.parse(raw) : {};
+  const calc  = veri.sid ? veri : null;
+  const anket = veri.anket || null;
+  const el    = document.getElementById('icerik');
+
+  if (!calc || !calc.kisisel_enflasyon) {
+    el.innerHTML = `<div class="container"><div class="bos-wrap"><p>Henüz bir hesaplama yapılmamış.</p><a href="hesapla.html" class="btn-ana">Hesaplamaya başla →</a></div></div>`;
+    return;
+  }
+
+  const kisisel  = calc.kisisel_enflasyon;
+  const resmi    = calc.resmi_enflasyon || 30.87;
+  const farkR    = kisisel - resmi;
+  const gecen    = calc.beklenti_gecen  != null ? calc.beklenti_gecen  : null;
+  const gelecek  = calc.beklenti_gelecek != null ? calc.beklenti_gelecek : null;
+  const toplam   = calc.toplam_tl || 0;
+  const girdiler = calc.girdiler || {};
+  const lit      = anket ? (anket.literacy_skor || anket.literacy_yuzde) : null;
+
+  /* Kalem katkıları */
+  const gTotal = Object.values(girdiler).reduce((a, b) => a + (b || 0), 0);
+  const detay  = KALEMLER.map(k => {
+    const val   = girdiler[k.key] || 0;
+    const w     = gTotal > 0 ? val / gTotal : 0;
+    const katki = w * k.oran;
+    return { label: k.label, w: w * 100, oran: k.oran, katki };
+  }).filter(d => d.w > 0);
+
+  const detaySirali = [...detay].sort((a, b) => b.katki - a.katki);
+  const top3 = detaySirali.slice(0, 3);
+
+  /* Kategori ağırlıkları ve sapmalar */
+  const kisiselCatW = {};
+  CAT_GRUPLARI.forEach(g => {
+    kisiselCatW[g.label] = g.keys.reduce((s, k) =>
+      s + (gTotal > 0 ? (girdiler[k] || 0) / gTotal * 100 : 0), 0);
+  });
+  const sapmalar = CAT_GRUPLARI
+    .map(g => ({ label: g.label, diff: (kisiselCatW[g.label] || 0) - (TUIK_CAT[g.label] || 0) }))
+    .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))
+    .filter(d => Math.abs(d.diff) > 2)
+    .slice(0, 2);
+
+  const gecenYilMaliyet = toplam > 0 ? toplam / (1 + kisisel / 100) : null;
+  const heroFark = farkR > 1.5 ? 'c-yukari' : farkR < -1.5 ? 'c-asagi' : 'c-muted';
+
+  el.innerHTML = `
+
+  <!-- ── BÖLÜM 1 — ANA SONUÇ ── -->
+  <section class="hero-sonuc">
+    <div class="container">
+      <span class="label">KişiselTÜFE · Mart 2026 · Son 12 ay</span>
+      <div class="hero-oran">${fmtPct(kisisel)}</div>
+      <div class="hero-alt">kişisel enflasyonunuz · Laspeyres yöntemi</div>
+      <div class="hero-kart-row">
+        <div class="hero-kart">
+          <span class="hero-kart-etiket">TÜİK Ana Endeksi</span>
+          <div class="hero-kart-deger">${fmtPct(resmi)}</div>
+          <span class="hero-kart-alt">ulusal ort. · Mart 2026</span>
+        </div>
+        <div class="hero-kart">
+          <span class="hero-kart-etiket">Sizin − TÜİK</span>
+          <div class="hero-kart-deger ${heroFark}">${fmtFrk(farkR)}</div>
+          <span class="hero-kart-alt">puan farkı</span>
+        </div>
+        ${gecen !== null ? `
+        <div class="hero-kart">
+          <span class="hero-kart-etiket">Geçmiş tahmininiz</span>
+          <div class="hero-kart-deger">${fmtPct(gecen)}</div>
+          <span class="hero-kart-alt">algılanan enflasyon</span>
+        </div>
+        <div class="hero-kart">
+          <span class="hero-kart-etiket">Tahmin farkı</span>
+          <div class="hero-kart-deger ${Math.abs(gecen - kisisel) <= 2 ? 'c-asagi' : 'c-yukari'}">${fmtFrk(gecen - kisisel)}</div>
+          <span class="hero-kart-alt">tahmin − gerçek</span>
+        </div>` : ''}
+      </div>
+      <p class="hero-microcopy">Bu sonuç resmi bir istatistik değildir. Kullanıcı beyanına dayalı harcama ağırlıkları ve TÜİK fiyat değişim oranlarından hesaplanan gösterge niteliğinde bir değerdir.</p>
+    </div>
+  </section>
+
+  <!-- ── BÖLÜM 2 — GEÇEN YIL MALİYET ── -->
+  ${gecenYilMaliyet ? `
+  <section class="bolum">
+    <div class="container">
+      <span class="label">02 — Geçen Yıl</span>
+      <h2 class="bolum-baslik">Aynı sepet 12 ay önce kaç TL tutardı?</h2>
+      <div class="maliyet-kutu">
+        Bugün <strong>${fmtTL(toplam)}</strong> tutan bu sepet, 12 ay önce yaklaşık <strong>${fmtTL(gecenYilMaliyet)}</strong> tutardı.
+      </div>
+      <p class="dipnot">Hesaplama: bugünkü harcama ÷ (1 + kişisel enflasyon). Geriye dönük gösterge değeridir; fiili fiyat değişimleri kategoriye göre farklılık gösterir.</p>
+    </div>
+  </section>` : ''}
+
+  <!-- ── BÖLÜM 3 — NEDEN AYRIŞ ── -->
+  <section class="bolum">
+    <div class="container">
+      <span class="label">03 — Resmi TÜFE'den Fark</span>
+      <h2 class="bolum-baslik">Kişisel enflasyonunuz resmi rakamdan neden ayrıştı?</h2>
+      <p class="ayrisma-metin">
+        ${sapmalar.length > 0
+          ? `Harcama dağılımınız resmi TÜİK sepetinden en çok <strong>${
+              sapmalar.map(d =>
+                `${d.label} kategorisinde — TÜİK ortalamasının ${fmt(Math.abs(d.diff))} yüzde puan ${d.diff > 0 ? 'üzerinde' : 'altında'}`
+              ).join('</strong> ve <strong>')
+            }</strong> ayrışıyor. ${
+              farkR > 1.5
+                ? `Bu ağır basan kategorilerin yıllık fiyat artışı yüksek olduğunda kişisel enflasyon manşet rakamın üzerine çıkar.`
+                : farkR < -1.5
+                  ? `Bu kategorilerde yıllık artış görece düşük olduğundan kişisel enflasyonunuz resmi endeksin altında kalıyor.`
+                  : `Bu farklılıklar kişisel enflasyonunuzu resmi endekse yakın tutuyor.`
+            }`
+          : `Harcama dağılımınız resmi TÜİK ağırlıklarına yakın bir yapı gösteriyor — bu nedenle kişisel enflasyonunuz ulusal ortalamayla örtüşüyor.`
+        }
+      </p>
+      <p class="dipnot">Karşılaştırma: TÜİK Mart 2026 resmi sepet ağırlıkları (harcama tutarına göre ağırlıklandırılmış ulusal ortalama).</p>
+    </div>
+  </section>
+
+  <!-- ── BÖLÜM 4 — EN ÇOK ETKİLEYEN 3 KALEM ── -->
+  <section class="bolum">
+    <div class="container">
+      <span class="label">04 — Katkı Analizi</span>
+      <h2 class="bolum-baslik">En çok etkileyen 3 kalem</h2>
+      <table class="kalem-tablo">
+        <thead>
+          <tr>
+            <th>Kalem</th>
+            <th>Sepet payı</th>
+            <th>Yıllık artış</th>
+            <th>Katkı</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${top3.map(k => `
+          <tr>
+            <td>${k.label}</td>
+            <td class="c-faint">%${k.w.toFixed(1).replace('.', ',')}</td>
+            <td class="c-faint">%${k.oran.toFixed(1).replace('.', ',')}</td>
+            <td class="katki">+${k.katki.toFixed(2).replace('.', ',')} yüzdelik puan</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      ${detaySirali.length > 3 ? `
+      <details>
+        <summary>Tüm kalemleri göster</summary>
+        <table class="kalem-tablo" style="margin-top:16px;">
+          <thead><tr><th>Kalem</th><th>Sepet payı</th><th>Yıllık artış</th><th>Katkı</th></tr></thead>
+          <tbody>
+            ${detaySirali.map(k => `
+            <tr>
+              <td>${k.label}</td>
+              <td class="c-faint">%${k.w.toFixed(1).replace('.', ',')}</td>
+              <td class="c-faint">%${k.oran.toFixed(1).replace('.', ',')}</td>
+              <td class="katki">+${k.katki.toFixed(2).replace('.', ',')} yüzdelik puan</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </details>` : ''}
+      <p class="dipnot">Katkı = sepet payı × yıllık fiyat artışı. Tüm katkıların toplamı kişisel enflasyon oranını verir. Kaynak: TÜİK Mart 2026.</p>
+    </div>
+  </section>
+
+  <!-- ── BÖLÜM 5 — SEZGİ TESTİ ── -->
+  <section class="bolum">
+    <div class="container">
+      <span class="label">05 — Enflasyon Sezgi Testi</span>
+      <h2 class="bolum-baslik">Enflasyon sezgi skorunuz</h2>
+      ${anket && lit !== null ? `
+      <div class="sezgi-layout">
+        <div class="sezgi-skor-kutu">
+          <div class="sezgi-skor-num" id="sezgi-num">0</div>
+          <span class="sezgi-skor-birim">/ 100</span>
+          <div class="sezgi-bar-wrap"><div class="sezgi-bar-ic" id="sezgi-bar"></div></div>
+          <div class="sezgi-dogru">${anket.literacy_ham} / 6 doğru</div>
+        </div>
+        <div>
+          <span class="sezgi-etiket">${anket.literacy_etiket || ''}</span>
+          <p class="sezgi-acik">${sezgiYorum(anket.literacy_ham)}</p>
+        </div>
+      </div>
+      <div class="sezgi-sorular">
+        <div class="sezgi-sorular-baslik">Soru bazında sonuçlar</div>
+        ${Object.entries(DOGRU).map(([k, dogru], i) => {
+          const dogru_mu = anket[k] === dogru;
+          return `<div class="sezgi-soru-satir">
+            <span class="sezgi-soru-no">0${i + 1}</span>
+            <span class="sezgi-soru-konu">${KONULAR[k]}</span>
+            <span class="sezgi-soru-sonuc ${dogru_mu ? 'dogru' : 'yanlis'}">${dogru_mu ? '✓ Doğru' : '✗ Yanlış'}</span>
+          </div>`;
+        }).join('')}
+      </div>` : `
+      <div class="sezgi-skip-cta">
+        <p>Enflasyon Sezgi Testini henüz çözmediniz. 6 kısa soruyla enflasyon mekanizmalarını ne kadar kavradığınızı ölçün.</p>
+        <a href="hesapla.html" class="btn-ikincil">Testi çöz →</a>
+      </div>`}
+    </div>
+  </section>
+
+  <!-- ── BÖLÜM 6 — PAYLAŞ + TAKİP ── -->
+  <section class="bolum">
+    <div class="container">
+      <span class="label">06 — Paylaş ve Takip Et</span>
+      <h2 class="bolum-baslik">Sonucunu paylaş</h2>
+
+      <div class="paylasim-kart">
+        <div class="paylasim-logo">kisiseltufe.com · Mart 2026</div>
+        <div class="paylasim-oran">${fmtPct(kisisel)}</div>
+        <span class="paylasim-etiket">Kişisel enflasyon oranım · Son 12 ay</span>
+        <div class="paylasim-satir">
+          <span class="paylasim-satir-etiket">TÜİK ana endeksi</span>
+          <span class="paylasim-satir-deger">${fmtPct(resmi)}</span>
+        </div>
+        <div class="paylasim-satir">
+          <span class="paylasim-satir-etiket">Fark</span>
+          <span class="paylasim-satir-deger ${heroFark}">${fmtFrk(farkR)}</span>
+        </div>
+        ${top3.map(k => `
+        <div class="paylasim-satir">
+          <span class="paylasim-satir-etiket">${k.label}</span>
+          <span class="paylasim-satir-deger">+${k.katki.toFixed(1).replace('.', ',')} yüzdelik puan</span>
+        </div>`).join('')}
+      </div>
+
+      <div class="cta-satir" style="margin-bottom:40px;">
+        <button class="btn-indir" onclick="kartiIndir()">PNG olarak indir</button>
+        <a href="https://www.linkedin.com/company/kisiseltufe/" target="_blank" rel="noopener" class="btn-ikincil">LinkedIn'de takip et ↗</a>
+      </div>
+
+      <div class="cta-satir">
+        <a href="hesapla.html" class="btn-ana">Yeniden hesapla →</a>
+        <a href="metodoloji.html" class="btn-ikincil">Metodoloji</a>
+      </div>
+    </div>
+  </section>`;
+
+  /* Sezgi skoru animasyonu */
+  if (anket && lit !== null) {
+    setTimeout(() => {
+      const bar = document.getElementById('sezgi-bar');
+      if (bar) bar.style.width = lit + '%';
+      const num = document.getElementById('sezgi-num');
+      if (num) {
+        let c = 0;
+        const iv = setInterval(() => {
+          c = Math.min(c + Math.ceil(lit / 35), lit);
+          num.textContent = c;
+          if (c >= lit) clearInterval(iv);
+        }, 25);
+      }
+    }, 300);
+  }
+}
+
+/* ── KART İNDİR (Canvas API) ── */
+function kartiIndir() {
+  const raw  = localStorage.getItem('ktf_sonuc');
+  const veri = raw ? JSON.parse(raw) : {};
+  if (!veri.kisisel_enflasyon) return;
+
+  const kisisel  = veri.kisisel_enflasyon;
+  const resmi    = veri.resmi_enflasyon || 30.87;
+  const farkR    = kisisel - resmi;
+  const girdiler = veri.girdiler || {};
+  const gTotal   = Object.values(girdiler).reduce((a, b) => a + (b || 0), 0);
+  const top3     = KALEMLER.map(k => {
+    const val = girdiler[k.key] || 0;
+    return { label: k.label, katki: gTotal > 0 ? (val / gTotal) * k.oran : 0 };
+  }).filter(d => d.katki > 0).sort((a, b) => b.katki - a.katki).slice(0, 3);
+
+  const W = 840, H = 480;
+  const canvas = document.createElement('canvas');
+  canvas.width  = W * 2;
+  canvas.height = H * 2;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+
+  ctx.fillStyle = '#1a1a18';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#c0392b';
+  ctx.fillRect(0, 0, W, 4);
+
+  ctx.fillStyle = '#6b6b65';
+  ctx.font = '13px monospace';
+  ctx.fillText('kisiseltufe.com', 52, 46);
+
+  ctx.fillStyle = '#3d3d39';
+  ctx.textAlign = 'right';
+  ctx.fillText('Mart 2026', W - 52, 46);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#c0392b';
+  ctx.font = 'bold 86px Georgia';
+  ctx.fillText('%' + fmt(kisisel), 46, 164);
+
+  ctx.fillStyle = '#9a9a94';
+  ctx.font = '12px monospace';
+  ctx.fillText('KİŞİSEL ENFLASYON ORANIM · SON 12 AY · LASPEYRES', 52, 196);
+
+  const farkStr = 'TÜİK\'ten fark: ' + (farkR >= 0 ? '+' : '') + fmt(farkR) + ' yüzdelik puan';
+  ctx.fillStyle = farkR > 1.5 ? '#e99999' : farkR < -1.5 ? '#99d9a4' : '#6b6b65';
+  ctx.font = '14px monospace';
+  ctx.fillText(farkStr, 52, 228);
+
+  ctx.strokeStyle = '#2e2e2a';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(52, 256); ctx.lineTo(W - 52, 256); ctx.stroke();
+
+  ctx.fillStyle = '#6b6b65';
+  ctx.font = '11px monospace';
+  ctx.fillText('EN ÇOK ETKİLEYEN 3 KALEM', 52, 286);
+
+  top3.forEach((item, i) => {
+    const y = 318 + i * 36;
+    ctx.fillStyle = '#faf9f6';
+    ctx.font = '15px Georgia';
+    ctx.fillText(item.label, 52, y);
+    ctx.fillStyle = '#c0392b';
+    ctx.font = '13px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('+' + item.katki.toFixed(1).replace('.', ',') + ' yüzdelik puan', W - 52, y);
+    ctx.textAlign = 'left';
+  });
+
+  ctx.fillStyle = '#2e2e2a';
+  ctx.font = '11px monospace';
+  ctx.fillText('Bu sonuç resmi bir istatistik değildir.', 52, H - 26);
+
+  const a = document.createElement('a');
+  a.download = 'kisisel-enflasyon-mart2026.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+render();
+
+/* ── HAMBURGER ── */
+(function() {
+  const burger    = document.getElementById('nav-burger');
+  const mobileNav = document.getElementById('nav-mobile');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
