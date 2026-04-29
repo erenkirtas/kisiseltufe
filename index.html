@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kişisel Enflasyon Hesaplayıcı</title>
+  <title>kisiseltufe.com — Kişisel Enflasyon Hesaplayıcı</title>
+  <meta name="description" content="Harcamalarını gir, kendi yaşam maliyetindeki artışı hesapla. Kişisel enflasyonun resmi rakamla aynı mı?" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
-    /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -20,532 +20,82 @@
       --paper:      #faf9f6;
       --paper-warm: #f3f1eb;
       --rule:       #dddbd4;
-      --accent:     #c0392b;      /* deep editorial red */
-      --accent-dim: #962d22;
+      --accent:     #c0392b;
       --mono:       'JetBrains Mono', monospace;
     }
 
     html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 18px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Typography helpers ── */
-    .display {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-    }
-    .display-italic {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      line-height: 1.15;
-    }
-    .label {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .label-neutral {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-    }
-
-    /* ── Layout ── */
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    .container-wide {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    section { padding: 96px 0; }
-    section + section { border-top: 1px solid var(--rule); }
+    .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
     /* ── NAV ── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--paper);
-      border-bottom: 1px solid var(--rule);
-      padding: 18px 0;
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-mid);
-      text-decoration: none;
-    }
+    nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 18px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-mid); text-decoration: none; }
     .nav-logo span { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* ── Hamburger ── */
+    .nav-burger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; margin-left: 16px; }
+    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--ink-mid); transition: transform 0.25s, opacity 0.25s; }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile { display: none; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { list-style: none; padding: 8px 24px 16px; }
+    .nav-mobile ul li { border-bottom: 1px solid var(--rule); }
+    .nav-mobile ul li:last-child { border-bottom: none; }
+    .nav-mobile ul li a { display: block; padding: 13px 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; }
+    .nav-mobile ul li a:hover { color: var(--ink); }
 
     /* ── HERO ── */
-    #hero {
-      padding: 120px 0 96px;
-      border-top: none;
-    }
-    .hero-kicker {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-    .hero-kicker-line {
-      width: 32px;
-      height: 1px;
-      background: var(--accent);
-    }
-    .hero-title {
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
-      max-width: 780px;
-      margin-bottom: 28px;
-      color: var(--ink);
-    }
-    .hero-title em {
-      color: var(--accent);
-      font-style: italic;
-    }
-    .hero-subtitle {
-      font-size: 1.15rem;
-      color: var(--ink-mid);
-      max-width: 560px;
-      line-height: 1.75;
-      font-weight: 300;
-      margin-bottom: 20px;
-    }
-    .hero-subline {
-      font-size: 1rem;
-      color: var(--ink);
-      max-width: 560px;
-      line-height: 1.7;
-      font-weight: 400;
-      font-style: italic;
-      font-family: 'Playfair Display', Georgia, serif;
-      border-left: 2px solid var(--accent);
-      padding-left: 16px;
-      margin-bottom: 52px;
-    }
-    .hero-ctas {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 14px 28px;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn-primary:hover { background: var(--accent); }
+    #hero { padding: 120px 0 104px; border-bottom: 1px solid var(--rule); }
+    .hero-mono { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 32px; display: block; }
+    .hero-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 28px; max-width: 720px; }
+    .hero-title em { color: var(--accent); font-style: italic; }
+    .hero-sub { font-size: 1.1rem; color: var(--ink-mid); max-width: 520px; line-height: 1.75; font-weight: 300; margin-bottom: 48px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--paper); font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; padding: 15px 32px; border: none; cursor: pointer; transition: background 0.2s; }
+    .btn-primary:hover { background: #962d22; }
     .btn-primary svg { transition: transform 0.2s; }
     .btn-primary:hover svg { transform: translateX(3px); }
+    .btn-ghost { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); text-decoration: none; padding: 15px 0; display: inline-block; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .btn-ghost:hover { color: var(--ink-mid); border-color: var(--rule); }
+    .hero-ctas { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ink-mid);
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .btn-secondary:hover { color: var(--accent); border-color: var(--accent); }
+    /* ── 3 ADIM ── */
+    #adimlar { padding: 96px 0; border-bottom: 1px solid var(--rule); }
+    .adimlar-baslik { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 56px; display: block; }
+    .adim-liste { display: flex; flex-direction: column; gap: 0; }
+    .adim { display: grid; grid-template-columns: 80px 1fr; gap: 0; padding: 32px 0; border-top: 1px solid var(--rule); }
+    .adim:last-child { border-bottom: 1px solid var(--rule); }
+    .adim-no { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.14em; color: var(--accent); padding-top: 6px; }
+    .adim-icerik h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; line-height: 1.3; }
+    .adim-icerik p { font-size: 0.9rem; color: var(--ink-light); line-height: 1.7; max-width: 560px; }
 
-    .hero-stat-row {
-      display: flex;
-      gap: 48px;
-      margin-top: 72px;
-      padding-top: 48px;
-      border-top: 1px solid var(--rule);
-      flex-wrap: wrap;
-    }
-    .hero-stat {}
-    .hero-stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .hero-stat-num span { color: var(--accent); }
-    .hero-stat-desc {
-      font-size: 0.82rem;
-      color: var(--ink-faint);
-      line-height: 1.5;
-      max-width: 160px;
-    }
-
-    /* ── PROBLEM ── */
-    #problem {}
-    .section-header {
-      margin-bottom: 56px;
-    }
-    .section-header .label { margin-bottom: 16px; display: block; }
-    .section-title {
-      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-      max-width: 620px;
-      margin-bottom: 0;
-    }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-    }
-    .problem-col {
-      padding: 40px;
-      border: 1px solid var(--rule);
-    }
-    .problem-col + .problem-col { border-left: none; }
-    .problem-col:nth-child(3) { border-top: none; }
-    .problem-col:nth-child(4) { border-top: none; border-left: none; }
-    .problem-col-icon {
-      font-family: var(--mono);
-      font-size: 1.4rem;
-      color: var(--accent);
-      margin-bottom: 16px;
-      display: block;
-    }
-    .problem-col h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--ink);
-    }
-    .problem-col p {
-      font-size: 0.9rem;
-      color: var(--ink-mid);
-      line-height: 1.7;
-    }
-
-    .problem-callout {
-      margin-top: 48px;
-      padding: 36px 40px;
-      background: var(--paper-warm);
-      border-left: 3px solid var(--accent);
-    }
-    .problem-callout p {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.2rem;
-      color: var(--ink-mid);
-      line-height: 1.65;
-    }
-    .problem-callout cite {
-      display: block;
-      margin-top: 12px;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      font-style: normal;
-    }
-
-    /* ── HOW IT WORKS ── */
-    #how {
-      background: var(--ink);
-      color: var(--paper);
-    }
-    #how .label { color: var(--accent); }
-    #how .section-title { color: var(--paper); }
-
-    .steps {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1px;
-      background: #2e2e2a;
-      margin-top: 56px;
-    }
-    .step {
-      background: var(--ink);
-      padding: 40px;
-      position: relative;
-    }
-    .step-num {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 20px;
-      display: block;
-    }
-    .step h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--paper);
-      margin-bottom: 14px;
-      line-height: 1.35;
-    }
-    .step p {
-      font-size: 0.88rem;
-      color: #9a9a90;
-      line-height: 1.7;
-    }
-    .step-connector {
-      position: absolute;
-      top: 40px;
-      right: -12px;
-      width: 24px;
-      height: 1px;
-      background: var(--accent);
-      z-index: 2;
-    }
-
-    .how-note {
-      margin-top: 40px;
-      padding: 24px 32px;
-      border: 1px solid #2e2e2a;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .how-note-icon {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      margin-top: 3px;
-      flex-shrink: 0;
-    }
-    .how-note p {
-      font-size: 0.85rem;
-      color: #9a9a90;
-      line-height: 1.65;
-    }
-
-    /* ── PURPOSE ── */
-    #purpose {}
-    .purpose-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .purpose-left {}
-    .purpose-left .section-header { margin-bottom: 0; }
-    .purpose-right {}
-    .purpose-body {
-      font-size: 1rem;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      margin-bottom: 24px;
-    }
-    .purpose-disclaimer {
-      padding: 24px;
-      border: 1px solid var(--rule);
-      background: var(--paper-warm);
-    }
-    .purpose-disclaimer p {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      color: var(--ink-light);
-      line-height: 1.65;
-    }
-    .purpose-disclaimer strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* ── COMING SOON ── */
-    #features {
-      background: var(--paper-warm);
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--rule);
-      margin-top: 56px;
-      border: 1px solid var(--rule);
-    }
-    .feature-card {
-      background: var(--paper-warm);
-      padding: 36px;
-      position: relative;
-    }
-    .feature-status {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 4px 10px;
-      display: inline-block;
-      margin-bottom: 20px;
-    }
-    .feature-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-    .feature-card p {
-      font-size: 0.86rem;
-      color: var(--ink-light);
-      line-height: 1.65;
-    }
-    .feature-dot {
-      position: absolute;
-      top: 36px;
-      right: 36px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--rule);
-    }
-
-    /* ── CTA ── */
-    #cta {
-      background: var(--ink);
-      padding: 112px 0;
-    }
-    .cta-inner {
-      text-align: center;
-    }
-    .cta-inner .label { color: var(--accent); margin-bottom: 20px; display: block; }
-    .cta-title {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      color: var(--paper);
-      margin-bottom: 20px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .cta-sub {
-      font-size: 0.95rem;
-      color: #9a9a90;
-      max-width: 420px;
-      margin: 0 auto 44px;
-      line-height: 1.7;
-    }
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--accent);
-      color: var(--paper);
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 16px 36px;
-      transition: background 0.2s;
-    }
-    .cta-btn:hover { background: var(--accent-dim); }
+    /* ── VURUCu CÜMLE ── */
+    #vurucu { padding: 96px 0; border-bottom: 1px solid var(--rule); }
+    .vurucu-alinti { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--ink); line-height: 1.5; max-width: 640px; border-left: 3px solid var(--accent); padding-left: 28px; margin-bottom: 48px; }
 
     /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--rule);
-      padding: 32px 0;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer-note {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-faint);
-    }
-    .footer-note a {
-      color: var(--ink-faint);
-      text-decoration: none;
-    }
-    .footer-note a:hover { color: var(--accent); }
+    footer { padding: 40px 0; border-top: 1px solid var(--rule); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-note { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.6; }
+    .footer-note a { color: var(--ink-faint); text-decoration: none; }
+    .footer-note a:hover { color: var(--ink-light); }
 
-    /* ── Scroll reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-
-    /* ── Responsive ── */
     @media (max-width: 760px) {
-      section { padding: 64px 0; }
       #hero { padding: 72px 0 64px; }
-      .problem-grid { grid-template-columns: 1fr; }
-      .problem-col + .problem-col { border-left: 1px solid var(--rule); border-top: none; }
-      .problem-col:nth-child(3) { border-top: none; }
-      .problem-col:nth-child(4) { border-top: none; border-left: 1px solid var(--rule); }
-      .steps { grid-template-columns: 1fr; }
-      .step-connector { display: none; }
-      .purpose-grid { grid-template-columns: 1fr; gap: 40px; }
-      .features-grid { grid-template-columns: 1fr; }
-      .hero-stat-row { gap: 32px; }
+      #adimlar, #vurucu { padding: 64px 0; }
+      .adim { grid-template-columns: 56px 1fr; }
       .nav-links { display: none; }
-      .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
+      .nav-burger { display: flex; }
+      .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
 </head>
@@ -555,14 +105,21 @@
   <nav>
     <div class="container-wide">
       <div class="nav-inner">
-        <a href="#" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
+        <a href="index.html" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
         <ul class="nav-links">
-          <li><a href="#problem">Sorun</a></li>
-          <li><a href="#how">Nasıl Çalışır</a></li>
-          <li><a href="#purpose">Amaç</a></li>
-          <li><a href="#features">Özellikler</a></li>
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="proje.html">Proje</a></li>
           <li><a href="metodoloji.html">Metodoloji</a></li>
-          <li><a href="#cta">Takip Et</a></li>
+        </ul>
+        <button class="nav-burger" id="nav-burger" aria-label="Menüyü aç">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav-mobile" id="nav-mobile">
+        <ul>
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="proje.html">Proje</a></li>
+          <li><a href="metodoloji.html">Metodoloji</a></li>
         </ul>
       </div>
     </div>
@@ -571,227 +128,71 @@
   <!-- ── HERO ── -->
   <section id="hero">
     <div class="container">
-      <div class="hero-kicker reveal">
-        <div class="hero-kicker-line"></div>
-        <span class="label">Araştırma Projesi · Geliştirme Aşamasında</span>
-      </div>
+      <span class="hero-mono">kisiseltufe.com</span>
 
-      <h1 class="display hero-title reveal">
-        Senin enflasyonun gerçekten<br>
+      <h1 class="hero-title">
+        Sizin enflasyonunuz<br>
         <em>resmi rakamla aynı mı?</em>
       </h1>
 
-      <p class="hero-subtitle reveal reveal-delay-1">
-        Resmi enflasyon istatistikleri ortalama haneyi tanımlar.
-        Ancak haneler ortalama değildir. Harcama dağılımına bağlı olarak
-        fiyat artışlarını kişisel deneyimin, manşet rakamından
-        çok farklı olabilir.
-      </p>
-      <p class="hero-subline reveal reveal-delay-2">
-        TÜİK tüm ekonomiyi ölçer. Ama ekonomiyi ölçmek ile
-        senin hanenin yaşam maliyetini ölçmek aynı şey değildir.
+      <p class="hero-sub">
+        Kira, mutfak, ulaşım ve diğer harcamalarınızı girerek kendi yaşam maliyetinizin son 12 ayda ne kadar arttığını görebilirsiniz.
       </p>
 
-      <div class="hero-ctas reveal reveal-delay-3">
-        <a href="metodoloji.html" class="btn-primary">
-          Projeyi keşfet
+      <div class="hero-ctas">
+        <a href="hesapla.html" class="btn-primary">
+          Hesaplamaya başla
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="https://www.linkedin.com/company/kisiseltufe/" target="_blank" rel="noopener" class="btn-secondary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-          LinkedIn'de takip et
-        </a>
-      </div>
-
-      <div class="hero-stat-row reveal reveal-delay-3">
-        <div class="hero-stat">
-          <div class="hero-stat-num"><span>+</span>200</div>
-          <div class="hero-stat-desc">resmi fiyat endekslerinde harcama kalemi</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">12<span>+</span></div>
-          <div class="hero-stat-desc">haneden haneye farklılaşan TÜİK ana grubu</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num"><span>≠</span></div>
-          <div class="hero-stat-desc">resmi oran ≠ senin oranın, çoğu durumda</div>
-        </div>
+        <a href="#adimlar" class="btn-ghost">Nasıl çalışıyor? ↓</a>
       </div>
     </div>
   </section>
 
-  <!-- ── PROBLEM ── -->
-  <section id="problem">
+  <!-- ── 3 ADIM ── -->
+  <section id="adimlar">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="label">01 — Sorun</span>
-        <h2 class="display section-title">
-          Manşet enflasyon ağırlıklı bir ortalamadır. Sen ortalama değilsin.
-        </h2>
-      </div>
-
-      <div class="problem-grid reveal">
-        <div class="problem-col">
-          <span class="problem-col-icon">[ Σ ]</span>
-          <h3>Resmi Sepet</h3>
-          <p>TÜİK, temsili bir tüketim sepetinin maliyetini izleyerek fiyat endekslerini hesaplar. Bu sepet, ekonomideki tipik bir hanenin harcama örüntüsünü yansıtan, ağırlıklandırılmış bir mal ve hizmetler bütünüdür.</p>
-        </div>
-        <div class="problem-col">
-          <span class="problem-col-icon">[ ≠ ]</span>
-          <h3>Senin Sepetin</h3>
-          <p>Gerçek harcaman kira için çok daha büyük bir pay ayırıyor olabilir ya da ulaşıma neredeyse hiç harcamıyor olabilirsin. Emekli, öğrenci ve küçük çocuklu bir aile — aynı şehirde, aynı ayda bile — yapısal olarak farklı fiyat baskılarıyla karşı karşıyadır.</p>
-        </div>
-        <div class="problem-col">
-          <span class="problem-col-icon">[ ↑ ]</span>
-          <h3>Ağırlıklar Ayrıştığında</h3>
-          <p>Enerji fiyatları keskin yükselirse ve sen gelirinin %20'sini enerjiye harcıyorsan — ulusal ortalamanın çok üzerinde — resmi oran senin yaşam maliyeti artışını önemli ölçüde eksik yansıtır. Tersi de geçerlidir.</p>
-        </div>
-        <div class="problem-col">
-          <span class="problem-col-icon">[ ₺ ]</span>
-          <h3>Kimin hayat pahalılığı ölçülüyor?</h3>
-          <p>TÜİK sepet ağırlıklarını hesaplarken harcama miktarlarını toplar. Bu yöntemde daha fazla harcayan hane, ağırlığa daha fazla katkı verir. Sonuç olarak endeks her hanenin değil, harcanan her liranın fiyat değişimini izler. Gıda ve kira payı yüksek haneler — genellikle düşük ve orta gelir grupları — yüksek enflasyon dönemlerinde bu endekste az temsil edilir.</p>
-        </div>
-      </div>
-
-      <div class="problem-callout reveal">
-        <p>"Bir fiyat endeksi her zaman bir ağırlıklandırma kararıdır. TÜİK'in kararı meşrudur — ama tek olası karar değildir. Farklı ağırlıklar, farklı hanelerin gerçekliğini görünür kılar."</p>
-        <cite>— Bu projenin çıkış noktası</cite>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── HOW IT WORKS ── -->
-  <section id="how">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="label">02 — Metodoloji</span>
-        <h2 class="display section-title" style="color: var(--paper);">
-          Harcamandan kişisel enflasyonuna — üç adımda
-        </h2>
-      </div>
-
-      <div class="steps reveal">
-        <div class="step">
-          <span class="step-num">ADIM 01</span>
-          <h3>Harcama dağılımını gir</h3>
-          <p>Aylık harcamanı geniş tüketim kategorilerine dağıtırsın — konut, gıda, ulaşım, sağlık, eğlence ve diğerleri. Kesin tutar gerekmez; yüzdeler yeterlidir.</p>
-          <div class="step-connector"></div>
-        </div>
-        <div class="step">
-          <span class="step-num">ADIM 02</span>
-          <h3>Kategoriler resmi veriye eşlenir</h3>
-          <p>Girişlerin, TÜİK'in kullandığı sınıflandırma sistemiyle (COICOP uyumlu 12 ana grup) hizalanır. Bu sayede yayımlanan fiyat endeksleriyle doğrudan karşılaştırma yapılabilir.</p>
-          <div class="step-connector"></div>
-        </div>
-        <div class="step">
-          <span class="step-num">ADIM 03</span>
-          <h3>Kişisel enflasyon hesaplanır</h3>
-          <p>Resmi kategori düzeyindeki fiyat değişimleri kullanılarak kişiselleştirilmiş bir enflasyon oranı hesaplanır — ağırlıklar ulusal sepeti değil, senin sepetini yansıtır.</p>
-        </div>
-      </div>
-
-      <div class="how-note reveal">
-        <span class="how-note-icon">[ ! ]</span>
-        <p>Temel fiyat verileri TÜİK'in resmi yayınlarından alınmaktadır. Araç kullanıcı verisi toplamaz veya saklamaz. Hesaplamalar tarayıcıda yerel olarak gerçekleştirilir. Tüm çıktılar gösterge niteliğindedir; finansal veya sözleşmesel amaçlarla kullanılmamalıdır.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PURPOSE ── -->
-  <section id="purpose">
-    <div class="container">
-      <div class="purpose-grid">
-        <div class="purpose-left reveal">
-          <div class="section-header">
-            <span class="label">03 — Amaç</span>
-            <h2 class="display section-title">
-              Ölçmek için değil, anlamak için bir araç.
-            </h2>
+      <span class="adimlar-baslik">Nasıl çalışıyor?</span>
+      <div class="adim-liste">
+        <div class="adim">
+          <span class="adim-no">01</span>
+          <div class="adim-icerik">
+            <h3>Aylık harcamalarınızı girin</h3>
+            <p>Kira, mutfak, fatura, ulaşım — yaklaşık tutar yeterlidir.</p>
           </div>
         </div>
-        <div class="purpose-right reveal reveal-delay-1">
-          <p class="purpose-body">
-            Bu resmi bir istatistik ürünü değildir ve böyle bir iddiası yoktur. Enflasyon ölçümünün mekaniklerini görünür, sezgisel ve kişisel olarak anlamlı kılmak amacıyla tasarlanmış bir eğitim ve analiz aracıdır.
-          </p>
-          <p class="purpose-body">
-            Tüketici fiyat endeksi, tüketim sepeti ve fiyat ağırlıkları gibi iktisadi kavramlar kamu politikasının merkezindedir — ancak çoğu insan için anlaşılmaz kalmaya devam eder. Haberlerde açıklanan bir sayı, neyi kapsayıp neyi kapsamadığına dair hiçbir bağlam taşımaz.
-          </p>
-          <p class="purpose-body">
-            Bu projenin temel amacı iktisadi okuryazarlığı artırmaktır: bireylere fiyat endekslerinin nasıl oluşturulduğunu ve kendi enflasyon deneyimlerinin neden resmi rakamdan sapabileceğini somut ve etkileşimli bir biçimde göstermek.
-          </p>
-          <div class="purpose-disclaimer">
-            <p>
-              <strong>Not:</strong> Bu araç tarafından üretilen sonuçlar, kullanıcı beyanına dayalı harcama ağırlıkları ve resmi kategori verileri üzerinden hesaplanan yaklaşık değerlerdir. Herhangi bir istatistik kurumu tarafından onaylanmamıştır ve doğası gereği sınırlılıklar içermektedir. Yalnızca eğitim ve analiz amaçlı kullanınız.
-            </p>
+        <div class="adim">
+          <span class="adim-no">02</span>
+          <div class="adim-icerik">
+            <h3>Kişisel enflasyonunuz hesaplanır</h3>
+            <p>Harcama dağılımınız ile TÜİK fiyat artış oranları eşleştirilir.</p>
+          </div>
+        </div>
+        <div class="adim">
+          <span class="adim-no">03</span>
+          <div class="adim-icerik">
+            <h3>Resmi rakamdan neden ayrıştığınızı görün</h3>
+            <p>Hangi kalemler sizi daha fazla etkiliyor, yanında göreceksiniz.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── COMING SOON ── -->
-  <section id="features">
+  <!-- ── VURUCU CÜMLE + İKİNCİ CTA ── -->
+  <section id="vurucu">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="label">04 — Planlanan Özellikler</span>
-        <h2 class="display section-title">
-          Bu proje neler içerecek.
-        </h2>
-      </div>
-
-      <div class="features-grid reveal">
-        <div class="feature-card">
-          <div class="feature-dot"></div>
-          <span class="feature-status">Yakında</span>
-          <h3>Kişisel Enflasyon Hesaplayıcı</h3>
-          <p>Harcama dağılımını gir, resmi kategori fiyat verilerinden hesaplanan kişiselleştirilmiş enflasyon oranını al.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-dot"></div>
-          <span class="feature-status">Yakında</span>
-          <h3>Sepet Karşılaştırması</h3>
-          <p>Kendi tüketim sepetini TÜİK'in ulusal sepeti ile karşılaştır. Ağırlıkların nerede ayrıştığını ve bunun yaşam maliyeti eğilimin için ne anlama geldiğini gör.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-dot"></div>
-          <span class="feature-status">Planlanıyor</span>
-          <h3>Katkı Analizi</h3>
-          <p>Kişisel enflasyon oranını her harcama kategorisinin katkısına göre ayrıştır. Senin özelinde hangi bileşenlerin fiyat baskısı yarattığını tespit et.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-dot"></div>
-          <span class="feature-status">Planlanıyor</span>
-          <h3>Aylık Takip</h3>
-          <p>Hem fiyatlar hem de harcama örüntülerin değiştikçe kişisel enflasyon oranının zaman içinde nasıl evrildiğini takip et.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CTA ── -->
-  <section id="cta" style="border-top: none;">
-    <div class="container">
-      <div class="cta-inner">
-        <span class="label reveal">Güncel Kal</span>
-        <h2 class="display cta-title reveal">
-          Projeyi geliştikçe takip et.
-        </h2>
-        <p class="cta-sub reveal">
-          Geliştirme güncellemeleri, metodoloji notları ve lansman duyuruları LinkedIn üzerinden paylaşılacak.
-        </p>
-        <a href="https://www.linkedin.com/company/kisiseltufe/" target="_blank" rel="noopener" class="cta-btn reveal">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-          LinkedIn'de Takip Et
-        </a>
-      </div>
+      <p class="vurucu-alinti">
+        Resmi TÜFE ortalama bir tüketim sepetini izler.<br>Sizin harcama dağılımınız bu ortalamadan farklı olabilir.
+      </p>
+      <a href="hesapla.html" class="btn-primary">
+        Hesaplamaya başla
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </div>
   </section>
 
@@ -799,33 +200,34 @@
   <footer>
     <div class="container-wide">
       <div class="footer-inner">
-        <span class="footer-note">Kişisel Enflasyon Hesaplayıcı · Araştırma Projesi · Geliştirme Aşamasında</span>
         <span class="footer-note">
-          Herhangi bir istatistik kurumuyla bağlantısı yoktur ·
-          <a href="https://www.linkedin.com/company/kisiseltufe/" target="_blank" rel="noopener">LinkedIn</a>
+          Bu araç resmi istatistik üretmez.<br>
+          Kişisel harcama dağılımına göre gösterge niteliğinde hesaplama yapar.
+        </span>
+        <span class="footer-note">
+          kisiseltufe.com ·
+          <a href="proje.html">Proje</a> ·
+          <a href="metodoloji.html">Metodoloji</a>
         </span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    (function() {
+      const burger    = document.getElementById('nav-burger');
+      const mobileNav = document.getElementById('nav-mobile');
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        mobileNav.classList.toggle('open');
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    revealEls.forEach(el => observer.observe(el));
-
-    // Hero elements visible immediately (above fold)
-    document.querySelectorAll('#hero .reveal').forEach(el => {
-      setTimeout(() => el.classList.add('visible'), 100);
-    });
+      mobileNav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          burger.classList.remove('open');
+          mobileNav.classList.remove('open');
+        });
+      });
+    })();
   </script>
 </body>
 </html>

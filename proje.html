@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proje — kisiseltufe.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1a1a18;
+      --ink-mid:    #3d3d39;
+      --ink-light:  #6b6b65;
+      --ink-faint:  #9a9a94;
+      --paper:      #faf9f6;
+      --paper-warm: #f3f1eb;
+      --rule:       #dddbd4;
+      --accent:     #c0392b;
+      --mono:       'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 80px 0; border-bottom: 1px solid var(--rule); }
+    section:last-of-type { border-bottom: none; }
+
+    /* ── NAV ── */
+    nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 18px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-mid); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* ── Hamburger ── */
+    .nav-burger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; margin-left: 16px; }
+    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--ink-mid); transition: transform 0.25s, opacity 0.25s; }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-mobile { display: none; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { list-style: none; padding: 8px 24px 16px; }
+    .nav-mobile ul li { border-bottom: 1px solid var(--rule); }
+    .nav-mobile ul li:last-child { border-bottom: none; }
+    .nav-mobile ul li a { display: block; padding: 13px 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; }
+    .nav-mobile ul li a:hover { color: var(--ink); }
+
+    /* ── SAYFA BAŞLIĞI ── */
+    .page-header { padding: 72px 0 56px; border-bottom: 1px solid var(--rule); }
+    .page-header .label { display: block; margin-bottom: 20px; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--ink); max-width: 620px; line-height: 1.2; margin-bottom: 20px; }
+    .page-header p { font-size: 1rem; color: var(--ink-light); max-width: 560px; line-height: 1.75; }
+
+    /* ── BÖLÜM BAŞLIKLARI ── */
+    .section-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 20px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; color: var(--ink); margin-bottom: 40px; max-width: 620px; line-height: 1.25; }
+
+    /* ── PROBLEM GRİD ── */
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 40px; }
+    .problem-col { padding: 36px; border: 1px solid var(--rule); }
+    .problem-col + .problem-col { border-left: none; }
+    .problem-col:nth-child(3) { border-top: none; }
+    .problem-col:nth-child(4) { border-top: none; border-left: none; }
+    .problem-col-icon { font-family: var(--mono); font-size: 1.2rem; color: var(--accent); margin-bottom: 14px; display: block; }
+    .problem-col h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+    .problem-col p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.72; }
+
+    .problem-callout { padding: 32px 36px; background: var(--paper-warm); border-left: 3px solid var(--accent); }
+    .problem-callout p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--ink-mid); line-height: 1.65; }
+
+    /* ── AMAÇ ── */
+    .amac-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 72px; align-items: start; }
+    .amac-sol .section-title { margin-bottom: 0; }
+    .amac-metin { font-size: 0.97rem; color: var(--ink-mid); line-height: 1.8; margin-bottom: 20px; }
+    .amac-not { padding: 20px 24px; border: 1px solid var(--rule); background: var(--paper-warm); }
+    .amac-not p { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.03em; color: var(--ink-light); line-height: 1.65; }
+    .amac-not strong { color: var(--ink); font-weight: 500; }
+
+    /* ── SIRADA NE VAR ── */
+    .sirada-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); max-width: 480px; }
+    .sirada-kart { background: var(--paper-warm); padding: 32px; position: relative; }
+    .sirada-status { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); background: var(--paper); border: 1px solid var(--rule); padding: 4px 10px; display: inline-block; margin-bottom: 18px; }
+    .sirada-kart h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+    .sirada-kart p { font-size: 0.86rem; color: var(--ink-light); line-height: 1.65; }
+    .sirada-dot { position: absolute; top: 32px; right: 32px; width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
+
+    /* ── KAYNAKÇA ── */
+    .ref-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .ref-list li { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.02em; color: var(--ink-light); line-height: 1.72; padding-left: 24px; position: relative; }
+    .ref-list li::before { content: attr(data-num); position: absolute; left: 0; color: var(--accent); font-weight: 500; }
+    .ref-list a { color: var(--ink-faint); text-decoration: none; }
+    .ref-list a:hover { color: var(--accent); }
+
+    /* ── CTA ── */
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; padding: 14px 28px; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer { padding: 32px 0; border-top: 1px solid var(--rule); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-note { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--ink-faint); }
+    .footer-note a { color: var(--ink-faint); text-decoration: none; }
+    .footer-note a:hover { color: var(--ink-light); }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      section { padding: 56px 0; }
+      .page-header { padding: 48px 0 40px; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .problem-col + .problem-col { border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+      .problem-col:nth-child(3) { border-top: 1px solid var(--rule); }
+      .problem-col:nth-child(4) { border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+      .amac-grid { grid-template-columns: 1fr; gap: 36px; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Kişisel<span>Enflasyon</span>Hesaplayıcı</a>
+        <ul class="nav-links">
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="proje.html" class="active">Proje</a></li>
+          <li><a href="metodoloji.html">Metodoloji</a></li>
+        </ul>
+        <button class="nav-burger" id="nav-burger" aria-label="Menüyü aç">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav-mobile" id="nav-mobile">
+        <ul>
+          <li><a href="hesapla.html">Hesapla</a></li>
+          <li><a href="proje.html" class="active">Proje</a></li>
+          <li><a href="metodoloji.html">Metodoloji</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── SAYFA BAŞLIĞI ── -->
+  <div class="page-header">
+    <div class="container">
+      <span class="label">Bağımsız Araştırma Projesi</span>
+      <h1>Manşet enflasyon ağırlıklı bir ortalamadır. Siz ortalama değilsiniz.</h1>
+      <p>Resmi TÜFE neden herkes için aynı anlama gelmez — ve bunu ölçmek neden önemlidir.</p>
+    </div>
+  </div>
+
+  <!-- ── SORUN ── -->
+  <section id="sorun">
+    <div class="container">
+      <span class="section-label">01 — Sorun</span>
+      <h2 class="section-title">Resmi sepet sizin sepetiniz değil.</h2>
+
+      <div class="problem-grid reveal">
+        <div class="problem-col">
+          <span class="problem-col-icon">[ Σ ]</span>
+          <h3>Resmi Sepet</h3>
+          <p>TÜİK, temsili bir tüketim sepetinin maliyetini izleyerek fiyat endekslerini hesaplar. Bu sepet, ekonomideki tipik bir hanenin harcama örüntüsünü yansıtan, ağırlıklandırılmış bir mal ve hizmetler bütünüdür.</p>
+        </div>
+        <div class="problem-col">
+          <span class="problem-col-icon">[ ≠ ]</span>
+          <h3>Sizin Sepetiniz</h3>
+          <p>Gerçek harcamanız kira için çok daha büyük bir pay ayırıyor olabilir ya da ulaşıma neredeyse hiç harcamıyor olabilirsiniz. Emekli, öğrenci ve küçük çocuklu bir aile — aynı şehirde, aynı ayda bile — yapısal olarak farklı fiyat baskılarıyla karşı karşıyadır.</p>
+        </div>
+        <div class="problem-col">
+          <span class="problem-col-icon">[ ↑ ]</span>
+          <h3>Ağırlıklar Ayrıştığında</h3>
+          <p>Enerji fiyatları keskin yükselirse ve siz gelirinizin %20'sini enerjiye harcıyorsanız — ulusal ortalamanın çok üzerinde — resmi oran sizin yaşam maliyeti artışınızı önemli ölçüde eksik yansıtır. Tersi de geçerlidir.</p>
+        </div>
+        <div class="problem-col">
+          <span class="problem-col-icon">[ ₺ ]</span>
+          <h3>Temsil Sorunu</h3>
+          <p>TÜİK sepet ağırlıklarını hesaplarken harcama miktarlarını toplar. Bu yöntemde daha fazla harcayan hane, ağırlığa daha fazla katkı verir. Sonuç olarak endeks her hanenin değil, harcanan her liranın fiyat değişimini izler. Gıda ve kira payı yüksek haneler — genellikle düşük ve orta gelir grupları — yüksek enflasyon dönemlerinde bu endekste az temsil edilir.<sup>3</sup></p>
+        </div>
+      </div>
+
+      <div class="problem-callout reveal">
+        <p>Türkiye'de hanehalkı enflasyon beklentileri resmi TÜFE'yi sistematik olarak aşıyor. Bu fark irrasyonel değil — yapısal. Sepetler ayrışıyor, deneyimler ayrışıyor, beklentiler de ayrışıyor.<sup>1,4</sup></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AMAÇ ── -->
+  <section id="amac">
+    <div class="container">
+      <div class="amac-grid">
+        <div class="amac-sol reveal">
+          <span class="section-label">02 — Amaç</span>
+          <h2 class="section-title">Ölçmek için değil, anlamak için bir araç.</h2>
+        </div>
+        <div class="reveal">
+          <p class="amac-metin">
+            Bu araç resmi bir istatistik ürünü değildir. Fiyat endekslerinin nasıl çalıştığını — ve neden herkes için aynı anlama gelmediğini — somut ve etkileşimli biçimde göstermek için tasarlanmıştır.
+          </p>
+          <p class="amac-metin">
+            Araştırmalar, insanların enflasyonu genellikle satın alma sıklığı yüksek ürünler üzerinden tahmin ettiğini gösteriyor: ekmek, fatura, kira.<sup>2</sup> Bu ürünlerin fiyatı yüksekse — genel enflasyon ne olursa olsun — beklenti yüksek kalıyor. Üstelik fiyat artışları, fiyat düşüşlerine kıyasla beklentileri yaklaşık iki kat daha fazla etkiliyor.<sup>2</sup> Kişisel sepet bu mekanizmayı somut kılıyor: sizin ağırlıklarınızla hesaplanan enflasyon, resmi rakamdan neden ayrıştığını sayıyla gösteriyor.
+          </p>
+          <p class="amac-metin">
+            Türkiye'de bu mesele özellikle keskin. Otuz bir ülkede yürütülen kapsamlı bir ankette hanehalkı beklentilerinin hem gerçekleşen enflasyonu hem de profesyonel tahminleri belirgin biçimde aştığı görülmüş; gelişmekte olan ekonomilerde bu fark gelişmiş ülkelere kıyasla çok daha geniş.<sup>1</sup> Türkiye'ye özgü veriler de bu örüntüyü doğruluyor.<sup>4</sup>
+          </p>
+          <div class="amac-not">
+            <p><strong>Not:</strong> Bu aracın çıktıları, kullanıcı beyanına dayalı harcama ağırlıkları ve TÜİK kategori verileri üzerinden hesaplanan yaklaşık değerlerdir. Herhangi bir istatistik kurumu tarafından onaylanmamıştır. Yalnızca eğitim ve analiz amaçlıdır.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SIRADA NE VAR ── -->
+  <section id="sirada">
+    <div class="container">
+      <span class="section-label">03 — Sırada Ne Var</span>
+      <h2 class="section-title">Proje büyüyor.</h2>
+      <div class="sirada-grid reveal">
+        <div class="sirada-kart">
+          <div class="sirada-dot"></div>
+          <span class="sirada-status">Yakında</span>
+          <h3>Aylık Takip</h3>
+          <p>Sepetinizi bir kez kaydedin. Her ay güncel verilerle yeniden hesaplanan kişisel enflasyonunuz size gelsin.</p>
+        </div>
+      </div>
+      <div style="margin-top:40px;">
+        <a href="hesapla.html" class="btn-primary">Hesaplamaya başla →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── KAYNAKÇA ── -->
+  <section id="kaynakca">
+    <div class="container">
+      <span class="section-label">Kaynakça</span>
+      <ul class="ref-list">
+        <li data-num="1">
+          D'Acunto, F., De Fiore, F., Sandri, D., &amp; Weber, M. (2025). A global survey of household perceptions and expectations. <em>BIS Quarterly Review</em>, September 2025, 33–48. <a href="https://www.bis.org/publ/qtrpdf/r_qt2509e.htm" target="_blank" rel="noopener">https://www.bis.org/publ/qtrpdf/r_qt2509e.htm</a>
+        </li>
+        <li data-num="2">
+          D'Acunto, F., Malmendier, U., Ospina, J., &amp; Weber, M. (2021). Exposure to grocery prices and inflation expectations. <em>Journal of Political Economy</em>, <em>129</em>(5), 1615–1639. <a href="https://doi.org/10.1086/713192" target="_blank" rel="noopener">https://doi.org/10.1086/713192</a>
+        </li>
+        <li data-num="3">
+          Bruine de Bruin, W., van der Klaauw, W., Downs, J. S., Fischhoff, B., Topa, G., &amp; Armantier, O. (2010). Expectations of inflation: The role of demographic variables, expectation formation, and financial literacy. <em>Journal of Consumer Affairs</em>, <em>44</em>(2), 381–402. <a href="https://doi.org/10.1111/j.1745-6606.2010.01174.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1745-6606.2010.01174.x</a>
+        </li>
+        <li data-num="4">
+          Koç Üniversitesi–KONDA. (2025). <em>Tüketici Enflasyon Beklentileri Anketi (TEBA): Mart 2026 sonuçları</em>. Koç Üniversitesi.
+        </li>
+        <li data-num="5">
+          Pedersen, M., &amp; Pérez, D. (2025). Financial literacy and the impact of central bank communication on consumer inflation expectations. <em>Borsa Istanbul Review</em>, <em>25</em>, 53–58. <a href="https://doi.org/10.1016/j.bir.2024.09.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.bir.2024.09.005</a>
+        </li>
+        <li data-num="6">
+          Türkiye Cumhuriyet Merkez Bankası. (2026). <em>Beklenti Anketi sonuçları</em>. <a href="https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/beklenti+anketi" target="_blank" rel="noopener">https://www.tcmb.gov.tr</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container-wide">
+      <div class="footer-inner">
+        <span class="footer-note">kisiseltufe.com · Bağımsız araştırma projesi</span>
+        <span class="footer-note">
+          Herhangi bir istatistik kurumuyla bağlantısı yoktur ·
+          <a href="metodoloji.html">Metodoloji</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    (function() {
+      const burger    = document.getElementById('nav-burger');
+      const mobileNav = document.getElementById('nav-mobile');
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        mobileNav.classList.toggle('open');
+      });
+      mobileNav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          burger.classList.remove('open');
+          mobileNav.classList.remove('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
